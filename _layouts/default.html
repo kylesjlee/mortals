@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+(function (d) {
+  d.classList.add('js');
+  try {
+    if (localStorage.getItem('mode')) d.dataset.mode = localStorage.getItem('mode');
+    if (localStorage.getItem('menu') === 'closed') d.classList.add('menu-closed');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+{% seo %}
+{% feed_meta %}
+</head>
+<body>
+<a class="skip" href="#post">Skip to the post</a>
+<div class="bar">
+<button type="button" id="menu-button" aria-controls="menu" aria-expanded="true">Menu</button>
+<a href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% include logo.html id="small" %}</a>
+<button type="button" id="mode-button" aria-label="Switch between light and dark">Dark</button>
+</div>
+<header class="top">
+{% if page.layout == "home" %}<h1>{% include logo.html id="top" label=true %}</h1>{% else %}<div class="home"><a href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% include logo.html id="top" %}</a></div>{% endif %}
+{% if site.description and site.description != "" %}<p class="subtitle">{{ site.description }}</p>{% endif %}
+{% unless page.layout == "about" %}<p>{{ site.statement }}</p>{% endunless %}
+</header>
+{% include menu.html %}
+<main id="post">
+{{ content }}
+</main>
+<footer class="foot"><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

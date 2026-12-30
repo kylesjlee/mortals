@@ -1,0 +1,26 @@
+{%- assign post = include.post -%}
+{%- comment -%} Pictures are written as /images/name.png. This adds the blog's address in front. {%- endcomment -%}
+{%- assign image_to = 'src="' | append: site.baseurl | append: '/images/' -%}
+{%- assign text = include.text | replace: 'src="/images/', image_to -%}
+{%- assign passed = false -%}{%- assign next = nil -%}{%- assign older = nil -%}
+{%- for p in site.posts -%}
+{%- if passed -%}
+{%- unless older -%}{%- assign older = p -%}{%- endunless -%}
+{%- if p.category == post.category -%}{%- assign next = p -%}{%- break -%}{%- endif -%}
+{%- endif -%}
+{%- if p.url == post.url -%}{%- assign passed = true -%}{%- endif -%}
+{%- endfor -%}
+{%- unless next -%}{%- assign next = older -%}{%- endunless -%}
+<article>
+<header class="title">
+{% if post.category %}<span class="category">{{ post.category }}</span>{% endif %}
+{% if include.home %}<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>{% else %}<h1>{{ post.title }}</h1>{% endif %}
+<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+</header>
+<div class="text">
+{{ text }}
+</div>
+{% if post.colab and post.colab != "" %}<p class="colab"><a href="{{ post.colab }}">Open the experiment in Colab</a></p>{% endif %}
+</article>
+{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>{% if next.category %}Next in {{ next.category }}{% else %}Next{% endif %}</span><strong>{{ next.title }}</strong></a>{% endif %}
+{% if text contains '\(' or text contains '\[' %}{% include math.html %}{% endif %}

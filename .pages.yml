@@ -1,0 +1,60 @@
+# Settings for writing from a phone or any browser at https://app.pagescms.org
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Drug Discovery, Biochemistry, The Big Picture]
+      - name: colab
+        label: Colab link
+        type: string
+        description: Only if the post has an experiment.
+      - name: published
+        label: Show on the blog
+        type: boolean
+        default: true
+        description: Turn this off to save an unfinished post without showing it.
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: about
+    label: About
+    type: file
+    path: about.md
+    fields:
+      - name: body
+        label: Your introduction
+        type: rich-text
+
+settings:
+  content:
+    merge: true

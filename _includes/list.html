@@ -1,0 +1,3 @@
+<ul>{% for p in include.posts %}
+<li><a href="{{ p.url | relative_url }}"{% if p.url == include.current %} aria-current="page"{% endif %}>{{ p.title }}</a></li>{% endfor %}
+</ul>

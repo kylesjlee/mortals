@@ -1,0 +1,14 @@
+{%- assign current = page.url -%}
+{%- if page.layout == "home" and site.posts.first -%}{%- assign current = site.posts.first.url -%}{%- endif -%}
+{%- assign loose = "" | split: "" -%}
+{%- for p in site.posts -%}{%- unless site.data.categories contains p.category -%}{%- assign loose = loose | push: p -%}{%- endunless -%}{%- endfor -%}
+<nav class="menu" id="menu" aria-label="All posts by category"><div>
+{% for name in site.data.categories %}<section>
+<h2>{{ name }}</h2>
+{% assign posts = site.posts | where: "category", name %}{% if posts.size > 0 %}{% include list.html posts=posts current=current %}{% else %}<p>No posts yet</p>{% endif %}
+</section>
+{% endfor %}{% if loose.size > 0 %}<section>
+<h2>Other</h2>
+{% include list.html posts=loose current=current %}
+</section>
+{% endif %}</div></nav>

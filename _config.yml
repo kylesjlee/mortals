@@ -1,0 +1,41 @@
+title: Mortals
+# The subtitle. Once written, it appears under the logo and in search results.
+description: ""
+statement: AI may be used as a tool, but every post is written by me, Kyle, with my Mac and keyboard.
+author: Kyle
+lang: en
+
+# The address. With your own domain, change url and set baseurl to "".
+url: https://suuujuuun.github.io
+baseurl: /mortals
+github_url: https://github.com/suuujuuun
+
+timezone: Asia/Seoul
+future: true
+permalink: /:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - WRITING.md
+  - post-template.md
+  - new-post.command
+  - preview.command
+  - vendor
