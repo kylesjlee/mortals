@@ -33,7 +33,7 @@ content:
         type: select
         required: true
         options:
-          values: [Drug Discovery, Biochemistry, The Big Picture]
+          values: [The Big Picture, Drug Discovery, Biochemistry]
       - name: colab
         label: Colab link
         type: string
