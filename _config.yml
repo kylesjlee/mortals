@@ -11,7 +11,8 @@ baseurl: /mortals
 github_url: https://github.com/suuujuuun
 
 timezone: Asia/Seoul
-future: true
+# A post with a later date waits until that day.
+future: false
 permalink: /:title/
 markdown: kramdown
 kramdown:

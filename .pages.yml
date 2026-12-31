@@ -27,6 +27,7 @@ content:
         label: Date
         type: date
         required: true
+        description: Pick a later date to schedule the post. It appears on that day, Seoul time.
       - name: category
         label: Category
         type: select

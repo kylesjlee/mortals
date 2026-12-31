@@ -1,0 +1,18 @@
+# Rebuilds the blog just after midnight in Seoul, so posts dated today appear.
+# It is a separate file because GitHub turns off scheduled workflows after
+# 60 days without activity, and that must never stop normal publishing.
+name: Scheduled posts
+
+on:
+  schedule:
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish.yml
