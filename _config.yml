@@ -6,9 +6,9 @@ author: Kyle
 lang: en
 
 # The address. With your own domain, change url and set baseurl to "".
-url: https://suuujuuun.github.io
+url: https://kylesjlee.github.io
 baseurl: /mortals
-github_url: https://github.com/suuujuuun
+github_url: https://github.com/kylesjlee
 
 timezone: Asia/Seoul
 # A post with a later date waits until that day.

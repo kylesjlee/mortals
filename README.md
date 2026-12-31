@@ -1,6 +1,6 @@
 # Mortals
 
-The source of [suuujuuun.github.io/mortals](https://suuujuuun.github.io/mortals/).
+The source of [kylesjlee.github.io/mortals](https://kylesjlee.github.io/mortals/).
 
 How to write a post: [WRITING.md](WRITING.md) (Korean).
 
