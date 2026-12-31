@@ -68,6 +68,7 @@ html:not(.js) .bar { visibility: hidden; }
 .menu a { display: block; padding: 9px 0; color: var(--soft); font-size: 18px; line-height: 1.35; text-decoration: none; }
 .menu a:hover { color: var(--head); }
 .menu a[aria-current] { color: var(--head); }
+.menu time { display: block; margin-top: 2px; color: var(--soft); font: 13px/1.35 var(--sans); }
 .menu p { margin: 0; padding: 5px 0; color: var(--soft); font: 14px/1.35 var(--sans); }
 
 /* The post */
@@ -140,7 +141,8 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
   .menu > div { width: 212px; max-height: calc(100vh - 60px); margin: 0; padding: 30px 12px 20px 28px; gap: 26px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .menu section { border-top: 0; padding-top: 0; }
   .menu h2 { font-size: 13px; }
-  .menu a { padding: 4px 0; font-size: 14px; }
+  .menu a { padding: 5px 0; font-size: 14px; }
+  .menu time { font-size: 12px; }
   .js:not(.menu-open) .menu { opacity: 0; visibility: hidden; }
   main, .foot { --side: 0px; width: min(740px, calc(100% - var(--side))); max-width: none; margin-left: max(var(--side), calc((100% - 740px) / 2)); margin-right: 0; }
   .menu-open :is(main, .foot), html:not(.js) :is(main, .foot) { --side: 226px; }
