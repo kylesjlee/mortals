@@ -24,4 +24,5 @@
 {% if post.colab and post.colab != "" %}<p class="colab"><a href="{{ post.colab }}">Open the experiment in Colab</a></p>{% endif %}
 </article>
 {% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>{% if next.category %}Next in {{ next.category }}{% else %}Next{% endif %}</span><strong>{{ next.title }}</strong></a>{% endif %}
+{% if site.comments_url and site.comments_url != "" %}{% include comments.html post=post %}{% endif %}
 {% if text contains '\(' or text contains '\[' %}{% include math.html %}{% endif %}

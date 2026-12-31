@@ -1,0 +1,13 @@
+<section class="comments" data-url="{{ site.comments_url }}" data-post="{{ include.post.url }}">
+<h2>Comments</h2>
+<p class="note" id="comments-state" hidden></p>
+<ol></ol>
+<form>
+<label>Name <span>(optional)</span><input name="name" maxlength="60" autocomplete="name"></label>
+<label>Comment<textarea name="text" rows="4" maxlength="3000" required></textarea></label>
+<label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<button type="submit">Send</button>
+<p class="note" role="status"></p>
+</form>
+</section>
+<script defer src="{{ '/assets/comments.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

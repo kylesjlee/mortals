@@ -10,6 +10,9 @@ url: https://kylesjlee.github.io
 baseurl: /mortals
 github_url: https://github.com/kylesjlee
 
+# The web app address of comments.gs. Empty means no comments on the blog.
+comments_url: ""
+
 timezone: Asia/Seoul
 # A post with a later date waits until that day.
 future: false
@@ -36,6 +39,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - WRITING.md
+  - comments.gs
   - post-template.md
   - new-post.command
   - preview.command
