@@ -12,8 +12,9 @@ if ! ruby -e 'exit RUBY_VERSION >= "3.0"' 2>/dev/null; then
   exit 1
 fi
 
-export BUNDLE_PATH=vendor/bundle LANG=en_US.UTF-8
+# Tools and the built pages stay out of this folder, so iCloud does not sync them.
+export BUNDLE_PATH="$HOME/Library/Caches/mortals-preview/gems" LANG=en_US.UTF-8
 command -v bundle >/dev/null || gem install bundler
 bundle check >/dev/null 2>&1 || bundle install || exit 1
 (sleep 4; open "http://localhost:4000/mortals/") &
-bundle exec jekyll serve --livereload
+bundle exec jekyll serve --livereload --destination "$HOME/Library/Caches/mortals-preview/site"
