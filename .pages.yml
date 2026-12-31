@@ -52,6 +52,12 @@ content:
     type: file
     path: about.md
     fields:
+      - name: photo
+        label: Photo
+        type: image
+      - name: photo_caption
+        label: Photo caption
+        type: string
       - name: body
         label: Your introduction
         type: rich-text

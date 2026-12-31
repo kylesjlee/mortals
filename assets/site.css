@@ -124,6 +124,10 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 28px; font: 14px var(--sans); color: var(--soft); }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 
+.about figure { margin: 0 0 32px; }
+.about img { display: block; width: 100%; height: auto; }
+.about figcaption { margin-top: 10px; color: var(--soft); font: 14px/1.5 var(--sans); }
+
 /* Computer: a newspaper front. Big logo, a rule across the page, the menu beside the post. */
 @media (min-width: 900px) {
   .top { width: auto; max-width: none; margin: 0 28px; padding: 0 0 20px; align-items: center; text-align: center; border-bottom: 3px solid var(--head); }
@@ -139,6 +143,8 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
   main::before { content: ""; position: absolute; top: 0; bottom: 0; left: -14px; border-left: 1px solid var(--rule); }
   .reading main::before, .menu-closed main::before { opacity: 0; }
   .title h1, .title h2 { font-size: 50px; line-height: 1.1; }
+  .about.with-photo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .about.with-photo > div { margin-top: -8px; }
 }
 @media (max-width: 700px) {
   .bar { padding: 0 20px; }
