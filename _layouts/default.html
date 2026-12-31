@@ -14,7 +14,7 @@
 })(document.documentElement);
 </script>
 <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
 {% seo %}
 {% feed_meta %}
@@ -36,6 +36,6 @@
 {{ content }}
 </main>
 <footer class="foot"><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
-<script src="{{ '/assets/site.js' | relative_url }}"></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

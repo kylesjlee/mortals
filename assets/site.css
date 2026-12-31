@@ -128,9 +128,9 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .about img { display: block; width: 100%; height: auto; }
 .about figcaption { margin-top: 10px; color: var(--soft); font: 14px/1.5 var(--sans); }
 
-/* Computer: a newspaper front. Big logo, a rule across the page, the menu beside the post. */
+/* Computer: a newspaper front. Big logo, the menu beside the post. */
 @media (min-width: 900px) {
-  .top { width: auto; max-width: none; margin: 0 28px; padding: 0 0 20px; align-items: center; text-align: center; border-bottom: 3px solid var(--head); }
+  .top { width: auto; max-width: none; margin: 0 28px; padding: 0 0 20px; align-items: center; text-align: center; }
   .top .logo { height: 92px; margin: 0; }
   .menu { position: sticky; top: 52px; z-index: 1; order: 0; height: 0; }
   .menu > div { width: 240px; max-height: calc(100vh - 60px); margin: 0; padding: 30px 12px 20px 28px; gap: 26px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
