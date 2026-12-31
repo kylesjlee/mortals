@@ -35,18 +35,20 @@ a:hover { color: var(--soft); }
 .skip { position: absolute; left: -9999px; z-index: 3; }
 .skip:focus { left: 28px; top: 12px; background: var(--bg); padding: 6px 10px; font: 600 14px var(--sans); }
 
-/* Top bar: Menu, small logo, Dark or Light */
+/* Top bar: Menu and About, small logo, Dark or Light */
 .bar { position: sticky; top: 0; z-index: 2; height: 52px; padding: 0 20px 0 28px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
-.bar button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font: 600 14px var(--sans); cursor: pointer; text-align: left; }
-.bar button:last-child { text-align: right; }
-.bar button:hover { color: var(--head); }
+.bar div { display: flex; gap: 14px; }
+.bar button, .bar div a { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font: 600 14px/44px var(--sans); text-decoration: none; text-align: left; cursor: pointer; }
+.bar > button { text-align: right; }
+.bar button:hover, .bar div a:hover, .bar div a[aria-current], .menu-open #menu-button { color: var(--head); }
 .bar .logo { height: 30px; }
-.bar a { color: var(--head); opacity: 0; visibility: hidden; }
-.past-logo .bar a { opacity: 1; visibility: visible; }
+.bar .small { position: absolute; left: 50%; transform: translateX(-50%); color: var(--head); opacity: 0; visibility: hidden; }
+.past-logo .bar .small { opacity: 1; visibility: visible; }
+@media (max-width: 349px) { .bar .small { display: none; } }
 html:not(.js) .bar { visibility: hidden; }
 
 /* The bar and the menu leave as soon as reading starts */
-.bar, .menu, .bar a, main::before { transition: opacity .3s, visibility .3s; }
+.bar, .menu, .bar .small, main::before { transition: opacity .25s, visibility .25s; }
 .reading .bar { opacity: 0; visibility: hidden; }
 
 /* Logo. On a phone it stands at the left, right above the post. */
@@ -65,7 +67,7 @@ html:not(.js) .bar { visibility: hidden; }
 .menu ul { margin: 0; padding: 0; list-style: none; }
 .menu a { display: block; padding: 9px 0; color: var(--soft); font-size: 18px; line-height: 1.35; text-decoration: none; }
 .menu a:hover { color: var(--head); }
-.menu a[aria-current] { color: var(--head); font-weight: 700; }
+.menu a[aria-current] { color: var(--head); }
 .menu p { margin: 0; padding: 5px 0; color: var(--soft); font: 14px/1.35 var(--sans); }
 
 /* The post */
@@ -130,20 +132,21 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .about img { display: block; width: 100%; height: auto; }
 .about figcaption { margin-top: 10px; color: var(--soft); font: 14px/1.5 var(--sans); }
 
-/* Computer: a newspaper front. Big logo, the menu beside the post. */
+/* Computer: a newspaper front. Big logo and the post. Menu opens the list beside it. */
 @media (min-width: 900px) {
   .top { width: auto; max-width: none; margin: 0 28px; padding: 0 0 20px; align-items: center; text-align: center; }
   .top .logo { height: 92px; margin: 0; }
   .menu { position: sticky; top: 52px; z-index: 1; order: 0; height: 0; }
-  .menu > div { width: 240px; max-height: calc(100vh - 60px); margin: 0; padding: 30px 12px 20px 28px; gap: 26px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .menu > div { width: 212px; max-height: calc(100vh - 60px); margin: 0; padding: 30px 12px 20px 28px; gap: 26px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .menu section { border-top: 0; padding-top: 0; }
   .menu h2 { font-size: 13px; }
-  .menu a { padding: 5px 0; font-size: 15px; }
-  .reading .menu, .menu-closed .menu { opacity: 0; visibility: hidden; }
-  main, .foot { --left: max(256px, calc((100% - 740px) / 2)); width: min(740px, calc(100% - 256px)); max-width: none; margin-left: var(--left); margin-right: 0; }
+  .menu a { padding: 4px 0; font-size: 14px; }
+  .js:not(.menu-open) .menu { opacity: 0; visibility: hidden; }
+  main, .foot { --side: 0px; width: min(740px, calc(100% - var(--side))); max-width: none; margin-left: max(var(--side), calc((100% - 740px) / 2)); margin-right: 0; }
+  .menu-open :is(main, .foot), html:not(.js) :is(main, .foot) { --side: 226px; }
   main { position: relative; flex: 1 0 auto; padding-top: 30px; }
   main::before { content: ""; position: absolute; top: 0; bottom: 0; left: -14px; border-left: 1px solid var(--rule); }
-  .reading main::before, .menu-closed main::before { opacity: 0; }
+  .js:not(.menu-open) main::before { opacity: 0; }
   .title h1, .title h2 { font-size: 50px; line-height: 1.1; }
   .about.with-photo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: start; }
   .about.with-photo > div { margin-top: -8px; }
@@ -157,5 +160,5 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
   .text h3, .text h4 { font-size: 22px; }
   .text pre { font-size: 16px; margin-left: -20px; margin-right: -20px; }
 }
-@media (prefers-reduced-motion: reduce) { .bar, .menu, .bar a, main::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar, .menu, .bar .small, main::before { transition: none; } }
 @media print { .bar, .menu, .foot, .next, .colab { display: none; } }

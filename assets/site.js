@@ -23,22 +23,23 @@
   systemDark.addEventListener('change', showMode);
   showMode();
 
-  // Menu. On a narrow screen the list sits below the post, so the button goes there.
-  function showMenu() { menuButton.setAttribute('aria-expanded', String(!root.classList.contains('menu-closed'))); }
+  // Menu. Closed on every visit, so the post comes first, and closed again once reading starts.
+  // On a narrow screen the list sits below the post, so the button goes there.
+  function setMenu(open) {
+    root.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+  }
   menuButton.addEventListener('click', function () {
     if (getComputedStyle(menu).position === 'static') { menu.scrollIntoView(); return; }
-    root.classList.toggle('menu-closed');
-    save('menu', root.classList.contains('menu-closed') ? 'closed' : 'open');
-    showMenu();
+    setMenu(!root.classList.contains('menu-open'));
   });
-  showMenu();
 
   // Reading. Scrolling down hides everything but the post, and the sun sets.
   var last = window.scrollY;
   function onScroll() {
     var y = Math.max(0, window.scrollY), step = y - last, end = masthead.offsetHeight;
     if (y < 8 || y + window.innerHeight >= root.scrollHeight - 24) root.classList.remove('reading');
-    else if (step > 1) root.classList.add('reading');
+    else if (step > 1) { root.classList.add('reading'); setMenu(false); }
     else if (step < -6) root.classList.remove('reading');
     last = y;
     root.classList.toggle('past-logo', y >= end);
@@ -46,6 +47,9 @@
     if (sun) sun.setAttribute('cy', still.matches ? -110 : Math.round(-110 + Math.min(y / end, 1) * 350));
   }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.remove('reading'); });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') root.classList.remove('reading');
+    if (e.key === 'Escape') setMenu(false);
+  });
   onScroll();
 })();
