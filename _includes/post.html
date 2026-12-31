@@ -15,6 +15,7 @@
 <header class="title">
 {% if post.category %}<span class="category">{{ post.category }}</span>{% endif %}
 {% if include.home %}<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>{% else %}<h1>{{ post.title }}</h1>{% endif %}
+{% if post.subtitle and post.subtitle != "" %}<p class="subtitle">{{ post.subtitle }}</p>{% endif %}
 <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
 </header>
 <div class="text">

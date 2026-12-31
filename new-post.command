@@ -7,7 +7,12 @@ read -r -p "Title: " title
 
 echo "Category:"
 categories=()
-while IFS= read -r line; do categories+=("${line#- }"); done < <(grep '^- ' _data/categories.yml)
+while IFS= read -r line; do categories+=("$line"); done < <(perl -0ne '
+  # The list under the "category" field in .pages.yml, written as [A, B] or as one "- A" per line
+  if (/- name: category\n.*?values:\s*(\[.*?\]|\n( *)- [^\n]+(?:\n\2- [^\n]+)*)/s) {
+    my $v = $1; my @v = $v =~ /^\[/ ? split(/,/, substr($v, 1, -1)) : $v =~ /- ([^\n]+)/g;
+    for (@v) { s/^\s+|\s+$//g; s/^(["\x27])(.*)\1$/$2/; print "$_\n" }
+  }' .pages.yml)
 select category in "${categories[@]}"; do [ -n "$category" ] && break; done
 [ -z "$category" ] && exit 1
 
