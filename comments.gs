@@ -1,11 +1,12 @@
 /**
  * Comments for the blog, kept in the Google Sheet this script belongs to.
- * A comment appears on the blog once its box in the "Show" column is ticked.
+ * A comment is on the blog while its box in the "Show" column is ticked.
+ * Untick the box to hide it, or delete the row to remove it.
  * @OnlyCurrentDoc
  */
 
 // true: comments appear at once. false: they wait until you tick "Show".
-const SHOW_AT_ONCE = false;
+const SHOW_AT_ONCE = true;
 // true: an email to you when a comment arrives.
 const EMAIL_ME = true;
 
