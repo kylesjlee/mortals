@@ -28,7 +28,7 @@
 <header class="top">
 {% if page.layout == "home" %}<h1>{% include logo.html id="top" label=true %}</h1>{% else %}<div class="home"><a href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% include logo.html id="top" %}</a></div>{% endif %}
 {% if site.description and site.description != "" %}<p class="subtitle">{{ site.description }}</p>{% endif %}
-{% unless page.layout == "about" %}<p>{{ site.statement }}</p>{% endunless %}
+{% assign by = page.author | default: site.author %}{% if page.layout != "about" and by == site.author %}<p>{{ site.statement }}</p>{% endif %}
 </header>
 {% include menu.html %}
 <main id="post">

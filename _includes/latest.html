@@ -1,0 +1,4 @@
+{%- comment -%} The front page shows the newest post by the blog's own author. Posts with another "author", such as the Reference ones, stay in the menu. {%- endcomment -%}
+{%- assign latest = nil -%}
+{%- for p in site.posts -%}{%- assign by = p.author | default: site.author -%}{%- if by == site.author -%}{%- assign latest = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- unless latest -%}{%- assign latest = site.posts.first -%}{%- endunless -%}

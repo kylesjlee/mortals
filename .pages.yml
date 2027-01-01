@@ -48,7 +48,7 @@ content:
         type: select
         required: true
         options:
-          values: [The Big Picture, Drug Discovery, Biochemistry]
+          values: [The Big Picture, Drug Discovery, Biochemistry, Reference]
       - name: tags
         label: Tags
         type: string
