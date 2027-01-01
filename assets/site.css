@@ -234,8 +234,7 @@ html:not(.js) .comments { display: none; }
   .bar { padding: 0 20px; }
   .title h1, .title h2 { font-size: 32px; line-height: 1.15; }
   .title .subtitle { font-size: 19px; line-height: 1.4; }
-  .text, .statement, .contact { font-size: 17px; }
-  .summary { padding: 18px 20px 22px; font-size: 17px; }
+  .summary { padding: 18px 20px 22px; }
   .text h1, .text h2 { margin-top: 38px; font-size: 24px; }
   .text h3, .text h4 { margin-top: 30px; font-size: 20px; }
   .text pre { font-size: 16px; margin-left: -20px; margin-right: -20px; }
