@@ -8,6 +8,6 @@ photo_caption: "To be a good researcher "
 ---
 Hello I'm Kyle, I hope you're good
 
-My thoughts about death are complicated. I am not a doctor, but I have watched many deaths, starting with the people closest to me.
+The thought of death makes me reflect carefully, even though I'm not a doctor. I have watched many deaths, starting with the people closest to me.
 
-I hope everyone can live a life they can foresee, and I hope we can connect preparation with death.
+I hope everyone can live a life they can foresee, and I hope to connect preparation and death.
