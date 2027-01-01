@@ -235,7 +235,7 @@ Trees in autumn know something of this. A leaf that is torn off by a storm leave
 [^5]: Xuesong Liu and colleagues, "Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c", *Cell*, 1996. [Link](https://pubmed.ncbi.nlm.nih.gov/8689682/)
 [^6]: Shunbin Xiong and colleagues, "Mitochondria-mediated apoptosis in mammals", *Protein & Cell*, 2014. [Link](https://link.springer.com/doi/10.1007/s13238-014-0089-1)
 [^7]: Ivan Poon, Christopher Lucas, Adriano Rossi and Kodi Ravichandran, "Apoptotic cell clearance: basic biology and therapeutic potential", *Nature Reviews Immunology*, 2014. [Link](https://pmc.ncbi.nlm.nih.gov/articles/PMC4040260)
-[^8]: Brent Stockwell, a review of ten years of research on ferroptosis, *Cell*, 2022. [Link](https://pmc.ncbi.nlm.nih.gov/articles/PMC9273022/)
+[^8]: Brent Stockwell, "Ferroptosis turns 10: emerging mechanisms, physiological functions, and therapeutic applications", *Cell*, 2022. [Link](https://pmc.ncbi.nlm.nih.gov/articles/PMC9273022/)
 [^9]: Richard Hotchkiss and Donald Nicholson, "Apoptosis and caspases regulate death and inflammation in sepsis", *Nature Reviews Immunology*, 2006. [Link](https://link.springer.com/article/10.1038/nri1943)
 [^10]: A review of the development of venetoclax, 2017. [Link](https://pmc.ncbi.nlm.nih.gov/articles/PMC5728441)
 [^11]: US Food and Drug Administration, "Venetoclax (Venclexta) tablets", 2016. [Link](https://www.fda.gov/drugs/resources-information-approved-drugs/venetoclax-venclexta-tablets)

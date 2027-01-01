@@ -70,7 +70,7 @@ It depends on something that the program does not know, which is how common deat
 
 | How many of the 1,000 will die | True alarms | False alarms | An alarm is right |
 |---|---|---|---|
-| 10 | 8 | 99 | 7% of the time |
+| 10 | 8 | 99 | 7% |
 | 50 | 40 | 95 | 30% |
 | 200 | 160 | 80 | 67% |
 | 500 | 400 | 50 | 89% |
