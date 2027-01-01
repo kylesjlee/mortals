@@ -99,7 +99,7 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .title .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--soft); font: 14px/1.3 var(--sans); }
 
 /* Summary box, between the date and the text. It reaches out by its padding, so its words start where the text starts. */
-.summary { margin: 14px -20px 0; padding: 20px 20px 24px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.43; overflow-wrap: break-word; }
+.summary { margin: 14px -20px 0; padding: 20px 20px 24px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: var(--leading); overflow-wrap: break-word; }
 .summary > * { margin: 10px 0 0; }
 .summary > strong { display: block; margin: 0; }
 .summary strong { color: var(--head); }
@@ -110,8 +110,10 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .summary mark { padding: 2px 0; box-shadow: -3px 0 var(--mark), 3px 0 var(--mark); background: var(--mark); color: var(--head); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .summary mark * { color: inherit; }
 
-.text { font-size: 18px; line-height: 1.43; overflow-wrap: break-word; }
-.text > * { margin: 13.8px 0 0; }
+/* Line height and the space between paragraphs, both 13% larger on a computer (below) */
+:root { --leading: 1.43; --para: 13.8px; }
+.text { font-size: 18px; line-height: var(--leading); overflow-wrap: break-word; }
+.text > * { margin: var(--para) 0 0; }
 /* Pictures, tables and quotes get a little more air than paragraphs */
 .text > :where(p:has(> img), table, pre, blockquote), .text > :where(p:has(> img), table, pre, blockquote) + * { margin-top: 24px; }
 .text > :first-child { margin-top: 0; }
@@ -178,8 +180,8 @@ html:not(.js) .comments { display: none; }
 .comments .note { margin: 0; }
 .comments .trap { position: absolute; left: -9999px; width: 1px; }
 /* On About: the statement in the same box as a summary, then the address for questions */
-.statement { margin: 32px -20px 0; padding: 18px 20px 20px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.43; }
-.contact { margin: 24px 0 0; font-size: 18px; line-height: 1.43; overflow-wrap: break-word; }
+.statement { margin: 32px -20px 0; padding: 18px 20px 20px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: var(--leading); }
+.contact { margin: 24px 0 0; font-size: 18px; line-height: var(--leading); overflow-wrap: break-word; }
 .contact a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 .foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 0 16px; font: 14px var(--sans); color: var(--soft); }
@@ -212,6 +214,7 @@ html:not(.js) .comments { display: none; }
 
 /* Computer: a newspaper front. Big logo and the post. Menu opens the list beside it. */
 @media (min-width: 900px) {
+  :root { --leading: 1.616; --para: 15.6px; }
   .top { width: auto; max-width: none; margin: 0 28px; padding: 0 0 20px; align-items: center; text-align: center; }
   .top .logo { height: 92px; margin: 0; }
   .top p { max-width: 620px; text-wrap: balance; }
