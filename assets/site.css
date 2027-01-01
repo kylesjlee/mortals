@@ -59,8 +59,8 @@ html:not(.js) .bar { visibility: hidden; }
 .top p { margin: 0; color: var(--soft); font: 14px/1.5 var(--sans); }
 .top .subtitle { color: var(--ink); font: 17px/1.45 var(--serif); }
 
-/* Menu: every post, by category. On a phone it comes after the post. */
-.menu { order: 3; scroll-margin-top: 60px; }
+/* Menu: every post, by category. Without JavaScript it comes after the post. */
+.menu { order: 3; }
 .menu > div { max-width: 700px; margin: 0 auto; padding: 0 20px 24px; }
 .menu > div, .lists { display: flex; flex-direction: column; gap: 12px; }
 .menu section { border-top: 1px solid var(--rule); }
@@ -177,15 +177,31 @@ html:not(.js) .comments { display: none; }
 .comments button:disabled { opacity: .5; cursor: default; }
 .comments .note { margin: 0; }
 .comments .trap { position: absolute; left: -9999px; width: 1px; }
-.statement { margin: 13.8px 0 0; font-size: 18px; line-height: 1.43; }
+/* On About: the statement in the same box as a summary, then the address for questions */
+.statement { margin: 24px -20px 0; padding: 18px 20px 20px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.43; }
+.contact { margin: 24px 0 0; font-size: 18px; line-height: 1.43; overflow-wrap: break-word; }
+.contact a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .text:not(:has(*)) + .statement { margin-top: 0; }
 
-.foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 28px; font: 14px var(--sans); color: var(--soft); }
+.foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 0 20px; font: 14px var(--sans); color: var(--soft); }
+.foot p { margin: 0 auto 0 0; line-height: 44px; }
+.foot span { display: flex; gap: 20px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 
 .about figure { margin: 0 0 32px; }
 .about img { display: block; width: 100%; height: auto; }
 .about figcaption { margin-top: 10px; color: var(--soft); font: 14px/1.5 var(--sans); }
+
+/* Phone and tablet: Menu opens the list over the page, so nothing but the post's own links and comments follows the post */
+@media (max-width: 899.98px) {
+  .js .menu { position: fixed; top: 52px; right: 0; bottom: 0; left: 0; z-index: 2; background: var(--bg); }
+  .js .menu > div { height: 100%; padding: 12px 20px 0; }
+  .js .find { flex: none; }
+  .js .lists { position: relative; flex: 1; min-height: 0; padding-bottom: 40px; overflow-y: auto; overscroll-behavior: contain; }
+  .js .menu summary { position: sticky; top: 0; background: var(--bg); }
+  .js:not(.menu-open) .menu { opacity: 0; visibility: hidden; }
+  .js.menu-open { overflow: hidden; }
+}
 
 /* Computer: a newspaper front. Big logo and the post. Menu opens the list beside it. */
 @media (min-width: 900px) {
@@ -218,7 +234,7 @@ html:not(.js) .comments { display: none; }
   .bar { padding: 0 20px; }
   .title h1, .title h2 { font-size: 32px; line-height: 1.15; }
   .title .subtitle { font-size: 19px; line-height: 1.4; }
-  .text, .statement { font-size: 17px; }
+  .text, .statement, .contact { font-size: 17px; }
   .summary { padding: 18px 20px 22px; font-size: 17px; }
   .text h1, .text h2 { margin-top: 38px; font-size: 24px; }
   .text h3, .text h4 { margin-top: 30px; font-size: 20px; }

@@ -3,6 +3,8 @@ title: Mortals
 description: ""
 statement: Every word outside Reference is typed by me, Kyle, letter by letter, on my own Mac and keyboard. AI may help me study or prepare materials, but that is not the heart of it.
 author: Kyle
+# Shown on the About page for questions about the posts. Empty means no such line.
+email: leesjun63@gmail.com
 lang: en
 
 # The address. With your own domain, change url and set baseurl to "".

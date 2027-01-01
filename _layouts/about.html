@@ -5,5 +5,6 @@ layout: default
 <div class="about{% if page.photo and page.photo != "" %} with-photo{% endif %}">
 {% if page.photo and page.photo != "" %}<figure><img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | escape }}" width="960" height="1280">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
 <div><div class="text">{{ content | strip }}</div>
-<p class="statement">{{ site.statement }}</p></div>
+<p class="statement">{{ site.statement }}</p>
+{% if site.email and site.email != "" %}<p class="contact">For questions about the posts, email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}</div>
 </div>

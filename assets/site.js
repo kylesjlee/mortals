@@ -23,16 +23,20 @@
   systemDark.addEventListener('change', showMode);
   showMode();
 
-  // Menu. Closed on every visit, so the post comes first, and closed again once reading starts.
-  // On a narrow screen the list sits below the post, so the button goes there.
-  var opened = 0;
+  // Menu. Closed on every visit, so the post comes first. On a computer the list opens beside the post
+  // and closes once reading starts. On a narrow screen it opens over the page and stays until it is closed.
+  var opened = 0, wide = matchMedia('(min-width: 900px)');
   // A long list scrolls by itself, so its end must stay on the screen, below the logo too
   function fitMenu() { menu.style.setProperty('--above', Math.max(52, Math.round(menu.getBoundingClientRect().top)) + 'px'); }
   function setMenu(open) {
-    if (open) { opened = Date.now(); fitMenu(); }
+    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); }
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.textContent = open && !wide.matches ? 'Close' : 'Menu';
+    document.querySelectorAll('.top, main, .foot').forEach(function (part) { part.inert = open && !wide.matches; });
   }
+  wide.addEventListener('change', function () { setMenu(false); });
+  addEventListener('pagehide', function () { setMenu(false); });
   // Folding a long list from its middle leads back to its name
   menu.querySelectorAll('details').forEach(function (list) {
     list.addEventListener('toggle', function () {
@@ -40,10 +44,7 @@
       if (!list.open && lists.scrollTop > top) lists.scrollTop = top;
     });
   });
-  menuButton.addEventListener('click', function () {
-    if (getComputedStyle(menu).position === 'static') { menu.scrollIntoView(); return; }
-    setMenu(!root.classList.contains('menu-open'));
-  });
+  menuButton.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
 
   // Finding posts. The field looks through titles and texts. A tag under a post shows the posts that share it.
   var find = document.getElementById('find'), tagLine = document.getElementById('tag');
@@ -83,7 +84,7 @@
     document.querySelectorAll('[data-tag]').forEach(function (button) {
       button.addEventListener('click', function () {
         showTag(button.dataset.tag);
-        if (getComputedStyle(menu).position === 'static') menu.scrollIntoView(); else setMenu(true);
+        setMenu(true);
       });
     });
   }
@@ -92,6 +93,8 @@
   var last = window.scrollY;
   function onScroll() {
     var y = Math.max(0, window.scrollY), step = y - last, end = masthead.offsetHeight;
+    // Under the open list a phone may move the page, to make room for its keyboard. That is not reading either.
+    if (!wide.matches && root.classList.contains('menu-open')) { last = y; return; }
     if (y < 8 || y + window.innerHeight >= root.scrollHeight - 24) root.classList.remove('reading');
     // Opening the list can shift the text a little. That is not the reader scrolling.
     else if (step > 1 && Date.now() - opened > 400) { root.classList.add('reading'); setMenu(false); }
