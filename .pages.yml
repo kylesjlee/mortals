@@ -1,9 +1,16 @@
 # Settings for writing from a phone or any browser at https://app.pagescms.org
 media:
-  input: images
-  output: /images
-  categories: [image]
-  rename: safe
+  - name: images
+    label: Images
+    input: images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: files
+    label: Data files
+    input: files
+    output: /files
+    rename: safe
 
 content:
   - name: posts
@@ -43,6 +50,13 @@ content:
         type: string
         list: true
         description: Optional. One tag in each box, such as Survival analysis. Readers can search posts by tag.
+      - name: files
+        label: Data files
+        type: file
+        description: Optional. Small files that readers can download at the end of the post. Anyone can download them.
+        options:
+          media: files
+          multiple: true
       - name: colab
         label: Colab link
         type: string

@@ -126,10 +126,11 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .colab { margin: 44px 0 0; font: 600 16px/1.5 var(--sans); }
 .colab a { text-underline-offset: 4px; }
 .tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin: 44px 0 0; color: var(--soft); font: 14px/1.5 var(--sans); }
-.tags button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.tags button:hover { color: var(--head); }
+.tags :is(button, a) { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tags :is(button, a):hover { color: var(--head); }
 html:not(.js) .tags button { text-decoration: none; }
 .colab + .tags { margin-top: 20px; }
+.tags + .tags { margin-top: 0; }
 .next { display: flex; flex-direction: column; gap: 6px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); text-decoration: none; }
 .next span { color: var(--soft); font: 14px/1.4 var(--sans); }
 .next strong { color: var(--head); font-size: 26px; line-height: 1.25; }

@@ -4,6 +4,7 @@ subtitle: The steepest drop comes in the middle, when a drug first has to prove 
 date: 2027-01-01
 category: Drug Discovery
 tags: [Sample, Clinical trials, Statistics]
+files: [/files/sample-drug-steps.csv]
 ---
 *This is a sample, written by AI to show how the blog looks. It is not one of Kyle's posts.*
 
