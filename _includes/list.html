@@ -1,3 +1,6 @@
-<ul>{% for p in include.posts %}
-<li data-tags="{{ p.tags | join: "|" | escape }}"><a href="{{ p.url | relative_url }}"{% if p.url == include.current %} aria-current="page"{% endif %}>{{ p.title }} <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time></a></li>{% endfor %}
-</ul>
+<details{% if include.open %} open{% endif %}>
+<summary><h2>{{ include.name }}</h2><span class="count">{{ include.posts.size }}</span></summary>
+{% if include.posts.size > 0 %}<ul>{% for p in include.posts %}
+<li data-tags="{{ p.tags | join: "|" | escape }}"><a href="{{ p.url | relative_url }}"{% if p.url == include.current %} aria-current="page"{% endif %}><span>{{ p.title }}</span>&nbsp;· <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time></a></li>{% endfor %}
+</ul>{% else %}<p>No posts yet</p>{% endif %}
+</details>

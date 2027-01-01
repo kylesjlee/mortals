@@ -26,8 +26,10 @@
   // Menu. Closed on every visit, so the post comes first, and closed again once reading starts.
   // On a narrow screen the list sits below the post, so the button goes there.
   var opened = 0;
+  // A long list scrolls by itself, so its end must stay on the screen, below the logo too
+  function fitMenu() { menu.style.setProperty('--above', Math.max(52, Math.round(menu.getBoundingClientRect().top)) + 'px'); }
   function setMenu(open) {
-    if (open) opened = Date.now();
+    if (open) { opened = Date.now(); fitMenu(); }
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
   }
@@ -38,19 +40,25 @@
 
   // Finding posts. The field looks through titles and texts. A tag under a post shows the posts that share it.
   var find = document.getElementById('find'), tagLine = document.getElementById('tag');
-  var texts = null, tag = '';
+  var texts = null, tag = '', folds = null;
   function plain(text) { return text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
   function filter() {
     var words = plain(find.value).split(/\s+/).filter(Boolean), found = 0;
+    var active = !!tag || words.length > 0, lists = menu.querySelectorAll('details');
+    // Results are never folded away. Afterwards every category goes back to how it was.
+    if (active && !folds) folds = Array.from(lists, function (list) { return list.open; });
+    lists.forEach(function (list, i) { if (folds) list.open = active || folds[i]; });
+    if (!active) folds = null;
     menu.querySelectorAll('section').forEach(function (section) {
       var left = 0;
       section.querySelectorAll('li').forEach(function (item) {
         var link = item.querySelector('a');
-        var text = plain(texts && texts[link.getAttribute('href')] || link.textContent);
+        var text = plain(texts && texts[link.getAttribute('href')] || link.firstChild.textContent);
         item.hidden = tag ? item.dataset.tags.split('|').indexOf(tag) < 0 : !words.every(function (word) { return text.indexOf(word) >= 0; });
         if (!item.hidden) left++;
       });
-      section.hidden = (!!tag || words.length > 0) && !left;
+      section.hidden = active && !left;
+      section.querySelector('.count').textContent = left;
       found += left;
     });
     tagLine.hidden = !tag;
@@ -82,11 +90,13 @@
     else if (step > 1 && Date.now() - opened > 400) { root.classList.add('reading'); setMenu(false); }
     else if (step < -6) root.classList.remove('reading');
     last = y;
+    if (root.classList.contains('menu-open')) fitMenu();
     root.classList.toggle('past-logo', y >= end);
     // The sun is gone by the time the logo has scrolled away
     if (sun) sun.setAttribute('cy', still.matches ? -110 : Math.round(-110 + Math.min(y / end, 1) * 350));
   }
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', fitMenu);
   addEventListener('keydown', function (e) {
     if (e.key === 'Tab') root.classList.remove('reading');
     if (e.key === 'Escape') setMenu(false);
