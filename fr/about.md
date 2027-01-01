@@ -1,4 +1,5 @@
 ---
+numbers: "Depuis le {date}, ce blog a accueilli {visitors} visiteurs et ému ses lecteurs {moved} fois, à la poursuite de deux mots, ensemble : préparation et mort."
 photo_alt: Kyle la nuit, devant une arche de pierre illuminée
 photo_caption: Faire de la bonne recherche
 ---

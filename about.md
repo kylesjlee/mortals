@@ -1,6 +1,7 @@
 ---
 layout: about
 title: About
+numbers: "Since {date}, this blog has welcomed {visitors} visitors and moved its readers {moved} times, in pursuit of two words, together: preparation and death."
 permalink: /about/
 photo_alt: Kyle at night in front of a lit stone arch
 photo: /images/kyle.jpg

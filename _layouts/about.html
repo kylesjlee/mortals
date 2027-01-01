@@ -4,6 +4,11 @@ layout: default
 {%- assign photo = page.photo -%}{%- assign alt = page.photo_alt -%}
 {%- if page.lang == "fr" -%}{%- include translation.html post=page -%}{%- assign alt = alt | default: other.photo_alt -%}{%- unless photo and photo != "" -%}{%- assign photo = other.photo -%}{%- endunless -%}{%- endif -%}
 <div class="title plain"><h1>{{ page.title }}</h1></div>
+{% if page.numbers and page.numbers != "" and site.visitors_since and site.comments_url and site.comments_url != "" %}{% comment %} site.js puts the numbers in, and shows the sentence once it has them {% endcomment %}
+{%- capture since -%}{%- if page.lang == "fr" -%}{%- assign months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}{%- assign month = site.visitors_since | date: "%-m" | minus: 1 -%}{%- assign number = site.visitors_since | date: "%-d" -%}{{ number }}{% if number == "1" %}er{% endif %} {{ months[month] }} {{ site.visitors_since | date: "%Y" }}{%- else -%}{{ site.visitors_since | date: "%B %-d, %Y" }}{%- endif -%}{%- endcapture -%}
+{%- assign numbers = page.numbers | replace: "{date}", since | escape -%}
+{%- assign waiting = numbers | replace: "{visitors}", "…" | replace: "{moved}", "…" -%}
+<p class="numbers" id="numbers" data-text="{{ numbers }}">{{ waiting }}</p>{% endif %}
 <div class="about{% if photo and photo != "" %} with-photo{% endif %}">
 {% if photo and photo != "" %}<figure><img src="{{ photo | relative_url }}" alt="{{ alt | escape }}" width="960" height="1280">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
 <div class="text">{{ content | strip }}</div>

@@ -105,6 +105,10 @@ content:
       - name: photo_caption
         label: Photo caption
         type: string
+      - name: numbers
+        label: Sentence with the numbers
+        description: "Shown above the photo. {date}, {visitors} and {moved} fill themselves in. Empty: no sentence."
+        type: text
       - name: body
         label: Your introduction
         type: rich-text

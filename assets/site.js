@@ -25,24 +25,38 @@
 
   // Visitors, and "Moved me" of all posts together. Each browser counts once as a visitor. The sheet behind
   // the comments keeps the number under the name /visitors/. It is asked for on the first visit, and after that
-  // only when the menu opens.
-  var visitors = document.getElementById('visitors'), asked = false, seen = null;
+  // only when the menu opens, and on About, where a sentence shows both numbers.
+  var visitors = document.getElementById('visitors'), numbers = document.getElementById('numbers'), asked = false, seen = null;
   try { seen = JSON.parse(localStorage.getItem('visitors')); } catch (e) {}
   function showVisitors(count, moved) {
     seen = { count: count, moved: moved };
     save('visitors', JSON.stringify(seen));
     visitors.querySelector('span').textContent = 'Visitors ' + count.toLocaleString('en-US') + ' · Moved me ' + moved.toLocaleString('en-US');
     visitors.classList.add('known');
+    visitors.hidden = false;
+    if (!numbers) return;
+    var lang = root.lang === 'fr' ? 'fr-FR' : 'en-US';
+    numbers.textContent = numbers.dataset.text.replace('{visitors}', count.toLocaleString(lang)).replace('{moved}', moved.toLocaleString(lang))
+      .replace(/(^|\s)1 (visitor|time|reader|visiteur|lecteur)s\b/g, '$11 $2');
+    numbers.classList.add('known');
+    numbers.hidden = false;
+  }
+  // Without the numbers, no empty space stays behind
+  function noVisitors() {
+    if (seen) return;
+    visitors.hidden = true;
+    if (numbers) numbers.hidden = true;
   }
   function askVisitors() {
     if (asked) return;
     asked = true;
     fetch(visitors.dataset.url + '?post=' + encodeURIComponent('/visitors/') + (seen ? '' : '&view=1')).then(function (response) { return response.json(); }).then(function (data) {
-      if (data.views > 0) showVisitors(data.views, data.allMoved || 0);
-    }).catch(function () { asked = false; });
+      if (data.views > 0) showVisitors(data.views, data.allMoved || 0); else noVisitors();
+    }).catch(function () { asked = false; noVisitors(); });
   }
   if (visitors) {
-    if (seen) showVisitors(seen.count, seen.moved); else askVisitors();
+    if (seen) showVisitors(seen.count, seen.moved);
+    if (!seen || numbers) askVisitors();
     document.addEventListener('moved', function (e) { if (seen) showVisitors(seen.count, e.detail); });
   }
 

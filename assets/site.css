@@ -172,7 +172,7 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .moved[aria-pressed="true"] svg { stroke: var(--sun); }
 .moved[aria-pressed="true"] .sun { fill: var(--sun); }
 #moved-count { color: var(--soft); }
-#moved-count:empty, html:not(.js) .moved { display: none; }
+#moved-count:empty, .moved[hidden], html:not(.js) .moved { display: none; }
 .tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin: 44px 0 0; color: var(--soft); font: 14px/1.5 var(--sans); }
 .tags :is(button, a) { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .tags :is(button, a):hover { color: var(--head); }
@@ -202,6 +202,10 @@ html:not(.js) .comments { display: none; }
 .comments button:disabled { opacity: .5; cursor: default; }
 .comments .note { margin: 0; }
 .comments .trap { position: absolute; left: -9999px; width: 1px; }
+/* On About: the sentence with the numbers, above the photo. Its space is kept until they are known. */
+.numbers { margin: 0 0 32px; font-size: 18px; line-height: var(--leading); visibility: hidden; }
+.numbers.known { visibility: visible; }
+html:not(.js) .numbers { display: none; }
 /* On About: the statement in the same box as a summary, then the address for questions */
 .statement { margin: 32px -20px 0; padding: 18px 20px 20px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: var(--leading); }
 .contact { margin: 24px 0 0; font-size: 18px; line-height: var(--leading); overflow-wrap: break-word; }
@@ -266,7 +270,7 @@ html:not(.js) .comments { display: none; }
   .bar { padding: 0 20px; }
   .title h1, .title h2 { font-size: 32px; line-height: 1.15; }
   .title .subtitle { font-size: 20px; line-height: 1.4; }
-  .text, .summary, .statement, .contact, .notice { font-size: 18.5px; }
+  .text, .summary, .statement, .contact, .notice, .numbers { font-size: 18.5px; }
   .summary { padding: 18px 20px 22px; }
   .text h1, .text h2 { margin-top: 38px; font-size: 24px; }
   .text h3, .text h4 { margin-top: 30px; font-size: 20px; }

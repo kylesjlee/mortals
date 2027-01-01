@@ -53,8 +53,8 @@
     data.comments.forEach(show);
     if (data.views) say(document.getElementById('views'), data.views.toLocaleString('en-US') + (data.views === 1 ? ' view' : ' views'));
     try { sessionStorage.setItem(visit, '1'); } catch (e) {}
-    if (data.moved >= 0) showMoved(data.moved);
-  }).catch(function () { say(state, 'The comments could not be loaded.'); });
+    if (data.moved >= 0) showMoved(data.moved); else movedButton.hidden = true;
+  }).catch(function () { movedButton.hidden = true; say(state, 'The comments could not be loaded.'); });
 
   var problems = { long: 'This comment is too long.', busy: 'Too many comments right now. Please try again in an hour.', empty: 'Please write a comment first.' };
   form.addEventListener('submit', function (e) {
