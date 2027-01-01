@@ -10,4 +10,4 @@ Hello I'm Kyle, I hope you're good
 
 The thought of death makes me reflect carefully, even though I'm not a doctor. I have watched many deaths, starting with the people closest to me.
 
-I hope everyone can live a life they can foresee, and I hope to connect preparation and death.
+I hope everyone can live a life they can foresee, and I hope the two words, preparation and death, can exist together.
