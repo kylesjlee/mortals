@@ -54,7 +54,7 @@ html:not(.js) .bar { visibility: hidden; }
 /* Logo. On a phone it stands at the left, right above the post. */
 .top { width: 100%; max-width: 700px; margin: 0 auto; padding: 8px 20px 0; display: flex; flex-direction: column; gap: 12px; }
 .top h1, .top .home { margin: 0; color: var(--head); }
-.top a { color: inherit; display: block; }
+.top a { color: inherit; display: block; width: fit-content; }
 .top .logo { height: 48px; margin-left: -2px; }
 .top p { margin: 0; color: var(--soft); font: 14px/1.5 var(--sans); }
 .top .subtitle { color: var(--ink); font: 17px/1.45 var(--serif); }

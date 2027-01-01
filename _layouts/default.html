@@ -19,22 +19,23 @@
 {% feed_meta %}
 </head>
 <body>
+{% comment %} The logo leads to About, and from About back to the latest post. {% endcomment %}
+{% if page.layout == "about" %}{% assign logo_url = "/" %}{% assign logo_to = "latest post" %}{% else %}{% assign logo_url = "/about/" %}{% assign logo_to = "about" %}{% endif %}
 <a class="skip" href="#post">Skip to the post</a>
 <div class="bar">
 <div><button type="button" id="menu-button" aria-controls="menu" aria-expanded="false">Menu</button><a href="{{ '/about/' | relative_url }}"{% if page.layout == "about" %} aria-current="page"{% endif %}>About</a></div>
-<a class="small" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% include logo.html id="small" %}</a>
+<a class="small" href="{{ logo_url | relative_url }}" aria-label="{{ site.title }}, {{ logo_to }}">{% include logo.html id="small" %}</a>
 <button type="button" id="mode-button" aria-label="Switch between light and dark">Dark</button>
 </div>
 <header class="top">
-{% if page.layout == "home" %}<h1>{% include logo.html id="top" label=true %}</h1>{% else %}<div class="home"><a href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% include logo.html id="top" %}</a></div>{% endif %}
+{% if page.layout == "home" %}<h1><a href="{{ logo_url | relative_url }}">{% include logo.html id="top" label=true %}</a></h1>{% else %}<div class="home"><a href="{{ logo_url | relative_url }}" aria-label="{{ site.title }}, {{ logo_to }}">{% include logo.html id="top" %}</a></div>{% endif %}
 {% if site.description and site.description != "" %}<p class="subtitle">{{ site.description }}</p>{% endif %}
-{% assign by = page.author | default: site.author %}{% if page.layout != "about" and by == site.author %}<p>{{ site.statement }}</p>{% endif %}
 </header>
 {% include menu.html %}
 <main id="post">
 {{ content }}
 </main>
-<footer class="foot">{% if by == site.author %}<p>&copy; {{ site.time | date: "%Y" }} {{ site.author }}. All rights reserved.</p>{% endif %}<span><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span></footer>
+{% assign by = page.author | default: site.author %}<footer class="foot">{% if by == site.author %}<p>&copy; {{ site.time | date: "%Y" }} {{ site.author }}. All rights reserved.</p>{% endif %}<span><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span></footer>
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
