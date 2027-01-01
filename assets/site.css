@@ -111,9 +111,9 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .summary mark * { color: inherit; }
 
 .text { font-size: 18px; line-height: 1.43; overflow-wrap: break-word; }
-.text > * { margin: 16px 0 0; }
+.text > * { margin: 13.8px 0 0; }
 /* Pictures, tables and quotes get a little more air than paragraphs */
-.text > :where(p:has(> img), table, pre, blockquote), .text > :where(p:has(> img), table, pre, blockquote) + * { margin-top: 26px; }
+.text > :where(p:has(> img), table, pre, blockquote), .text > :where(p:has(> img), table, pre, blockquote) + * { margin-top: 24px; }
 .text > :first-child { margin-top: 0; }
 .text a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .text h1, .text h2, .text h3, .text h4 { color: var(--head); line-height: 1.25; font-weight: 700; text-wrap: balance; }
@@ -177,7 +177,7 @@ html:not(.js) .comments { display: none; }
 .comments button:disabled { opacity: .5; cursor: default; }
 .comments .note { margin: 0; }
 .comments .trap { position: absolute; left: -9999px; width: 1px; }
-.statement { margin: 16px 0 0; font-size: 18px; line-height: 1.43; }
+.statement { margin: 13.8px 0 0; font-size: 18px; line-height: 1.43; }
 .text:not(:has(*)) + .statement { margin-top: 0; }
 
 .foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 28px; font: 14px var(--sans); color: var(--soft); }
