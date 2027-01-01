@@ -178,38 +178,14 @@ It is natural to think that if a clock works, it must be reading some process, a
 
 It sounds impossible. How can noise tell the time? But think about a site that is almost always tagged, at 0.95. It cannot go much higher, so random changes will mostly push it down. A site at 0.05 can mostly only go up. Give it enough years, and every site drifts towards the middle. No single site is reliable. Two thousand of them together are.
 
-I tried a small version of it. In this program, every person is born with the same pattern of 2,000 sites. Each year, every site is pushed up or down a little at random. There is no biology in it at all. Then a simple method learns from 200 people and guesses the age of 200 others.
+I tried a small version of it. I wrote a short program in which every person is born with the same pattern of 2,000 sites. Each year, every site is pushed up or down a little at random. There is no biology in it at all. A simple method then learns from 200 people and guesses the age of 200 others.
 
-```python
-import numpy as np
-from sklearn.linear_model import RidgeCV
-
-rng = np.random.default_rng(1)
-sites, people, years = 2000, 400, 80
-start = rng.uniform(0, 1, sites)       # everyone is born the same
-
-def person(age):
-    x = start.copy()
-    for _ in range(age):               # each year, a little noise
-        x = np.clip(x + rng.normal(0, 0.02, sites), 0, 1)
-    return x
-
-age = rng.integers(0, years + 1, people)
-X = np.array([person(a) for a in age])
-train, test = slice(0, 200), slice(200, 400)
-
-clock = RidgeCV(alphas=np.logspace(-3, 3, 13))
-clock.fit(X[train], age[train])
-guess = clock.predict(X[test])
-
-print(np.median(abs(guess - age[test])))      # 2.9 years
-print(np.corrcoef(guess, age[test])[0, 1])    # 0.986
-```
+The rules are these. A site can be anywhere between 0, never tagged, and 1, always tagged. Each year, each site moves by a small random step, usually about 0.02, and it is not allowed to leave that range. Someone of 30 has had 30 such steps, and someone of 70 has had 70. Then I asked the method to guess. This is how the guesses compared with the real ages.
 
 ![Two hundred dots lying close to a diagonal line from 0 to 80. Above about 50 they fall a little below it](/images/noise-clock.png)
-*The result of the program above. Nothing in it is ageing. It is only drifting.*
+*Two hundred invented people. Nothing in them is ageing. They are only drifting.*
 
-The typical error is 2.9 years, about as good as the first famous clock did on real people. It guesses too low for the oldest, because after many years the sites have drifted so far that there is little left to read. You can paste the program into a Colab notebook and change it. If you double the noise, people seem to age faster. If you cut it in half, they seem to age more slowly. In this small world, the rate of ageing is the amount of noise, and nothing else.
+The typical error is 2.9 years, about as good as the first famous clock did on real people. It guesses too low for the oldest, because after many years the sites have drifted so far that there is little left to read. You can [open the program in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/can-dna-tell-how-much-time-is-left.ipynb), run it in your browser and change it. If you double the noise, people seem to age faster. If you cut it in half, they seem to age more slowly. In this small world, the rate of ageing is the amount of noise, and nothing else.
 
 Meyer and Schumacher then used a clock of this kind on real blood samples, more than 11,000 of them, and it followed real age fairly well. It also noticed smoking. Their point is not that ageing must be random. It is that an accurate clock does not prove that it isn't.
 

@@ -117,25 +117,16 @@ In the 1990s researchers trained several programs to estimate which patients wit
 
 The data were correct. At those hospitals, pneumonia patients with asthma were sent straight to intensive care, and because they were treated so urgently, fewer of them died. The program had seen the result and not the reason. If a hospital had followed it, people with asthma could have been sent home.
 
-You can build this trap in a few lines. In this invented world I have decided that asthma is dangerous, and that intensive care saves lives.
+You can build this trap yourself. Here is an invented world, in which I have decided that asthma is dangerous and that intensive care saves lives.
 
-```python
-import numpy as np
+One person in ten has asthma. Left alone, 20 percent of them would die of pneumonia, and only 12 percent of the others. But the doctors know this, so every patient with asthma goes to intensive care, and so does one in ten of the rest. Intensive care removes more than half of the danger. Then I let 100,000 patients fall ill, and looked only at who had died, as a program would.
 
-rng = np.random.default_rng(1)
-n = 100_000
-asthma = rng.random(n) < 0.10
-risk = np.where(asthma, 0.20, 0.12)          # left alone, asthma is more dangerous
+| | Would die if left alone | Died in the records |
+|---|---|---|
+| With asthma | 20% | 8.1% |
+| Without asthma | 12% | 11.4% |
 
-intensive = asthma | (rng.random(n) < 0.10)  # every asthma patient goes to intensive care
-risk = np.where(intensive, risk * 0.4, risk) # and intensive care saves lives
-died = rng.random(n) < risk
-
-print("died, with asthma:   ", (100 * died[asthma].mean()).round(1), "%")
-print("died, without asthma:", (100 * died[~asthma].mean()).round(1), "%")
-```
-
-It prints 8.1 percent for people with asthma and 11.4 for people without. Any program that learned from these records would conclude that asthma protects you. It would be right about the records. And it would be fatal to believe it, because the protection was never in the asthma. It was in the doctors, who knew that it was dangerous.
+In the records, the more dangerous illness looks like the safer one. Any program that learned from them would conclude that asthma protects you. It would be right about the records. And it would be fatal to believe it, because the protection was never in the asthma. It was in the doctors, who knew that it was dangerous. ([Run it in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/when-a-machine-predicts-death.ipynb).)
 
 The most accurate models in the real project were neural networks. The asthma mistake could have been repaired. What worried the team was that nobody could look inside and see what other mistakes were there. They decided not to use the networks on patients.
 
@@ -167,22 +158,14 @@ Someone is brought to hospital after the heart has stopped. They are alive, but 
 
 Dominic Wilkinson, a doctor and ethicist, has written about this problem, which is called the self-fulfilling prophecy.[^8] To see how bad it can get, take a test that is worth nothing at all, a tossed coin.
 
-```python
-import numpy as np
+Suppose that one patient in five would wake up, if given enough time. The coin knows nothing about this. It calls half of all the patients hopeless, and for those the machines are stopped. I did this with 100,000 invented patients.
 
-rng = np.random.default_rng(1)
-n = 100_000
-would_recover = rng.random(n) < 0.20     # one in five would wake, if given time
-says_hopeless = rng.random(n) < 0.50     # a useless test: a coin toss
+| Patients whom the coin called hopeless | |
+|---|---|
+| Died | 100% |
+| Would have woken up, if given time | 20% |
 
-# care is stopped for everyone the test calls hopeless
-survived = would_recover & ~says_hopeless
-
-print("test said hopeless, died:", round(100 * (~survived[says_hopeless]).mean(), 1), "%")
-print("could have recovered:    ", round(100 * would_recover[says_hopeless].mean(), 1), "%")
-```
-
-Of the patients whom the coin called hopeless, 100 percent died. A perfect record. And one in five of them could have woken up. No study of those records, however large, would ever find the mistake, because the evidence has been buried with the patients.
+Everyone whom the coin called hopeless died. It is a perfect record. And one in five of them could have woken up. ([Run it in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/when-a-machine-predicts-death.ipynb).) No study of those records, however large, would ever find the mistake, because the evidence has been buried with the patients.
 
 Real doctors know this danger. They wait several days, they use more than one test, and in some studies they agree not to act on a new test until it has been checked. But think about a program that is trained on thousands of old records. It learns from what happened, and part of what happened was decided by people who had already given up. It will learn their despair, and hand it on as a fact.
 

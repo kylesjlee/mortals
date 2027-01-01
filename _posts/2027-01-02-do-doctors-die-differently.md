@@ -70,21 +70,14 @@ A story is chosen because it is striking. Murray remembered Charlie because Char
 
 Statisticians have a dull name for this, which is selection. It is stronger than most people imagine. Suppose that one doctor in ten really does refuse nearly all treatment. And suppose that a death of that kind is remembered and told half of the time, while an ordinary one is told only three times in a hundred.
 
-```python
-import numpy as np
+I let a computer play this out for 100,000 invented doctors. First it decided by chance how each of them died, quietly or not. Then it decided, again by chance, whether anyone would tell the story. At the end I looked at the two piles: everyone who had died, and everyone who was talked about.
 
-rng = np.random.default_rng(1)
-doctors = 100_000
-quiet = rng.random(doctors) < 0.10          # one in ten refuses nearly all treatment
+| | Died quietly |
+|---|---|
+| Among all the doctors | 10% |
+| Among the doctors in the stories | 65% |
 
-# a colleague remembers the unusual death far more often than the usual one
-told = rng.random(doctors) < np.where(quiet, 0.50, 0.03)
-
-print("quiet deaths among all doctors:", (100 * quiet.mean()).round(), "%")
-print("quiet deaths among the stories:", (100 * quiet[told].mean()).round(), "%")
-```
-
-Among all the doctors, 10 percent died quietly. Among the stories, it is 65 percent. The numbers in my little program are invented, but the effect is not. Every story in the pile is true, and the pile is false. You could collect a thousand more in the same way, and you would only become more certain.
+Nobody lied, and nobody even exaggerated. One in ten became two in three, only because some deaths are worth telling and others are not. My numbers are invented, but the effect is real, and you can [change the numbers in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/do-doctors-die-differently.ipynb) to see how little it takes. Every story in the pile is true, and the pile is false. You could collect a thousand more in the same way, and you would only become more certain.
 
 The best defence is not a formula. It is a question. Whenever a story moves you, ask who is not in it.
 

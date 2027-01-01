@@ -53,23 +53,12 @@ After an average of ten months, 8.3 percent of the patients on the drugs had die
 
 When a result is this surprising, the first thing to ask is whether it could be chance. Small groups of people differ. Perhaps the drug group simply had bad luck.
 
-There is a way to answer that needs no formulas. In all, 89 people died. Suppose that the drugs had done nothing at all, and that these 89 people would have died whichever pill they took. Then the only thing that decided which column they fell into was the coin that sorted them at the start. So toss the coin again. Deal out the 89 deaths by pure chance, as if from a pack of cards, and see how many land on the drug side. Do it 100,000 times.
+There is a way to answer that needs no formulas. In all, 89 people died. Suppose that the drugs had done nothing at all, and that these 89 people would have died whichever pill they took. Then the only thing that decided which column they fell into was the coin that sorted them at the start. So toss the coin again. Deal out the 89 deaths by pure chance, as if from a pack of cards, and see how many land on the drug side. Do it 100,000 times. A computer needs less than a second.
 
-```python
-import numpy as np
+![A hill of grey bars with its top at 45 deaths. Almost nothing lies beyond 60. A black line marks the real trial, at 63, far out on the right](/images/deaths-by-chance.png)
+*What chance does with 89 deaths. The real trial lies almost outside the picture.*
 
-rng = np.random.default_rng(1)
-deaths, placebo, drug = 89, 743, 755
-
-# hand out the 89 deaths by pure chance, 100,000 times
-by_chance = rng.hypergeometric(deaths, placebo + drug - deaths, drug, 100_000)
-
-print("usual number in the drug group:", by_chance.mean().round(1))
-print("most ever seen:", by_chance.max())
-print("times it reached 63:", (by_chance >= 63).sum())
-```
-
-On average, about 45 deaths fall on the drug side, as you would expect from two groups of nearly equal size. In the real trial it was 63. Chance managed to reach 63 or more in only 3 of my 100,000 attempts.
+On average, about 45 deaths fall on the drug side, as you would expect from two groups of nearly equal size. In the real trial it was 63. Chance managed to reach 63 or more in only 3 of my 100,000 attempts. You can [deal the deaths yourself in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/the-drugs-that-calmed-the-heart.ipynb).
 
 This is what scientists mean by a *p-value*, though the name makes it sound harder than it is. It answers one question: if nothing were going on, how often would we see something this strange? Here the answer is a few times in a hundred thousand. So we stop believing that nothing was going on.
 
@@ -89,31 +78,11 @@ The extra beats had been a sign of a damaged heart. Removing the sign did nothin
 
 It is one thing to hear this and another to see it. Here is a small invented world, in which I have decided all the rules.
 
-Every patient has some amount of damage to the heart. Damage causes extra beats. Damage also causes death. But the beats themselves cause nothing at all. Then there is a drug, which removes four out of five extra beats, and which carries a small danger of its own.
+Every patient has some amount of damage to the heart. Damage causes extra beats. Damage also causes death. But the beats themselves cause nothing at all. Then there is a drug, which removes four out of five extra beats, and which carries a small danger of its own. For every 100 people who take it, it kills about four.
 
-```python
-import numpy as np
+I gave this world 100,000 patients, and let chance decide who would take the drug.
 
-rng = np.random.default_rng(1)
-n = 100_000
-damage = rng.normal(size=n)                      # how badly the heart is hurt
-beats = np.exp(2 + 0.8 * damage + 0.5 * rng.normal(size=n))   # extra beats an hour
-drug = rng.random(n) < 0.5                       # chance decides who is treated
-
-beats_later = np.where(drug, beats * 0.2, beats) # the drug removes four in five
-risk = 0.03 * np.exp(0.8 * damage)               # damage kills...
-risk = risk + np.where(drug, 0.04, 0)            # ...and so does the drug, a little
-died = rng.random(n) < risk
-
-no = ~drug
-many = beats > np.median(beats)
-print("untreated, few beats: ", (100 * died[no & ~many].mean()).round(1), "% died")
-print("untreated, many beats:", (100 * died[no & many].mean()).round(1), "% died")
-print("average beats, placebo and drug:", beats_later[no].mean().round(1), beats_later[drug].mean().round(1))
-print("deaths, placebo and drug:", (100 * died[no].mean()).round(1), (100 * died[drug].mean()).round(1))
-```
-
-Here is what I got.
+Here is what happened.
 
 | What a doctor sees | Result |
 |---|---|
@@ -124,7 +93,7 @@ Here is what I got.
 
 Read the table from the top, as a doctor would have met it. People with many extra beats die three times as often. That is true. The drug removes the beats beautifully. That is also true. The conclusion, that the drug must save lives, follows so naturally that you hardly notice you have drawn it. And the last line says that it kills.
 
-Nothing in the first three lines gives a hint of the fourth. You could study the first three for thirty years, with perfect instruments. Only counting the deaths would tell you.
+Nothing in the first three lines gives a hint of the fourth. You could study the first three for thirty years, with perfect instruments. Only counting the deaths would tell you. If you would like to make the drug safer, or the beats more important, [the program is in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/the-drugs-that-calmed-the-heart.ipynb).
 
 ## The number that stands in
 

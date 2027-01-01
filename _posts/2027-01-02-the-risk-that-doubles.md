@@ -133,24 +133,10 @@ It sounds impossible, so let us build it. Imagine a very simple person with ten 
 
 Nothing in this person gets old. Now watch what happens.
 
-```python
-import numpy as np
+![Bars that grow with age, from 0.1 percent at 30 to 2.2 percent at 50, 7.1 percent at 70 and 11.7 percent at 90](/images/parts-that-never-age.png)
+*The result for 200,000 invented people. In each year, every part has the same chance of failing, 2.5 percent.*
 
-rng = np.random.default_rng(1)
-people, organs, spares = 200_000, 10, 12
-yearly_loss = 0.025     # every part has the same small risk, at every age
-
-# the year in which each part fails; parts never get "older"
-life_of_part = rng.exponential(1 / yearly_loss, (people, organs, spares))
-organ_fails = life_of_part.max(axis=2)   # an organ stops with its last part
-death = organ_fails.min(axis=1)          # a person dies with the first organ
-
-for a in range(30, 91, 10):
-    alive = death >= a
-    print(a, round(100 * (death[alive] < a + 1).mean(), 2), "percent")
-```
-
-When I ran it, the chance of dying within a year was 0.13 percent at 30, 0.75 at 40, 2.2 at 50, 4.3 at 60, 7.1 at 70 and 11.7 at 90. The risk climbs and climbs, though no part is any worse than it was on the first day.
+The risk climbs and climbs, though no part is any worse than it was on the first day. You can [give the person more spare parts in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/the-risk-that-doubles.ipynb) and see how much longer they last.
 
 What has changed is the reserve. At 20 an organ has lost some of its parts, and nobody notices, because there are plenty left. At 70 the same small loss may be the last one. A young body and an old one meet the same accident, and one of them has nothing in the drawer.
 
@@ -221,24 +207,15 @@ Still, it raises a question that Gompertz could not have asked. The doubling fee
 
 ## Try it yourself
 
-The file below this article has the chance of dying at every age from 20 to 99. In Colab, a few lines will find Gompertz's rule in it. Upload the file first, or read it straight from this blog.
+The file below this article has the chance of dying at every age from 20 to 99. Gompertz's rule is hidden in it, and a few lines of code will find it. [Open the program in Colab](https://colab.research.google.com/github/kylesjlee/mortals/blob/main/files/the-risk-that-doubles.ipynb), and it will read the file from this blog by itself. It looks for the straight line that fits best, and the answer depends on which ages you let it see.
 
-```python
-import numpy as np, pandas as pd
+| Ages used | The risk grows each year by | It doubles every |
+|---|---|---|
+| 20 to 40 | 5.7% | 12.6 years |
+| 40 to 90 | 8.7% | 8.3 years |
+| 60 to 90 | 9.8% | 7.4 years |
 
-url = "https://kylesjlee.github.io/mortals/files/us-risk-of-dying-2024.csv"
-table = pd.read_csv(url)
-age = table["age"]
-risk = -np.log(1 - table["chance_of_dying_within_a_year"])
-
-use = (age >= 40) & (age <= 90)
-slope, start = np.polyfit(age[use], np.log(risk[use]), 1)
-
-print("risk grows by", round(100 * (np.exp(slope) - 1), 1), "percent a year")
-print("it doubles every", round(np.log(2) / slope, 1), "years")
-```
-
-It answers that the risk grows by 8.7 percent a year and doubles every 8.3 years. Then change the ages. Use 60 to 90 and the doubling gets faster. Use 20 to 40 and the rule nearly breaks. That is a lesson too. A law of nature can depend on where you start to measure.
+From 40 to 90 it finds the famous eight years. Among the old, the doubling is faster. Among the young it is much slower, because accidents and bad luck hide the line. That is a lesson too. A law of nature can depend on where you start to measure.
 
 After that, try another country. The Human Mortality Database has tables for about forty, some of them going back to the eighteenth century. You could ask whether the slope has changed since Gompertz was alive. People have argued about that question for a hundred years, and you would be looking at the same numbers as they did.
 
