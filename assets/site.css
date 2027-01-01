@@ -92,7 +92,10 @@ html:not(.js) .bar { visibility: hidden; }
 /* How many people have come. The space is kept while the number loads, so the field below does not move. */
 .find .visitors { min-height: 36px; margin: 0 0 10px; padding: 0; color: var(--soft); font: 13px/18px var(--sans); visibility: hidden; }
 .find .visitors.known { visibility: visible; }
-.visitors span { display: block; }
+.visitors span { display: block; white-space: nowrap; }
+.visitors b { font-weight: inherit; }
+.visitors svg { width: 15px; height: 12.5px; margin: 0; vertical-align: -1px; fill: none; stroke: var(--sun); stroke-width: 1.8; }
+.visitors .sun { fill: var(--sun); }
 .find strong { margin: 0 12px 0 4px; color: var(--head); }
 .find button { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .find button:hover { color: var(--head); }
@@ -250,6 +253,8 @@ html:not(.js) .numbers { display: none; }
   body { --gap: clamp(16px, 2vw, 28px); --post: max(250px, calc((100vw - 680px) / 2)); --line: min(306px, calc(var(--post) - 14px)); }
   .menu > div { width: var(--line); max-height: calc(100vh - var(--above, 52px)); margin: 0; padding: 30px var(--gap) 0 28px; gap: 8px; }
   .find .visitors { font-size: 12px; }
+  /* Above the field, which stays level with the top of the post */
+  .menu.high .find .visitors { margin: -54px 0 18px; }
   .find { flex: none; }
   .lists { position: relative; min-height: 0; margin-right: calc(-1 * var(--gap)); padding: 0 var(--gap) 20px 0; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .menu section { border-top: 0; }

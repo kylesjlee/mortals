@@ -14,7 +14,7 @@
 {%- for p in site.posts -%}{%- unless names contains p.category -%}{%- assign loose = loose | push: p -%}{%- endunless -%}{%- endfor -%}
 <nav class="menu" id="menu" aria-label="All posts by category"><div>
 {% if site.posts.size > 0 %}<div class="find">
-{% if site.comments_url and site.comments_url != "" and site.visitors_since %}<p class="visitors" id="visitors" data-url="{{ site.comments_url }}">Since {{ site.visitors_since | date: "%b %-d, %Y" }}<span></span></p>
+{% if site.comments_url and site.comments_url != "" and site.visitors_since %}<p class="visitors" id="visitors" data-url="{{ site.comments_url }}">Since {{ site.visitors_since | date: "%b %-d, %Y" }}<span>Visitors <b></b> · {% include sun.html %} Moved me <b></b></span></p>
 {% endif %}<input type="search" id="find" data-posts="{{ '/search.json' | relative_url }}?v={{ site.time | date: '%s' }}" placeholder="Search posts" aria-label="Search posts" autocomplete="off" autocapitalize="off" spellcheck="false">
 <p id="tag" hidden>Tag <strong></strong><button type="button">Clear</button></p>
 <p id="none" role="status" hidden>No posts found</p>

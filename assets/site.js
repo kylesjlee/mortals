@@ -31,7 +31,7 @@
   function showVisitors(count, moved) {
     seen = { count: count, moved: moved };
     save('visitors', JSON.stringify(seen));
-    visitors.querySelector('span').textContent = 'Visitors ' + count.toLocaleString('en-US') + ' · Moved me ' + moved.toLocaleString('en-US');
+    visitors.querySelectorAll('b').forEach(function (place, i) { place.textContent = [count, moved][i].toLocaleString('en-US'); });
     visitors.classList.add('known');
     visitors.hidden = false;
     if (!numbers) return;
@@ -64,7 +64,12 @@
   // and closes once reading starts. On a narrow screen it opens over the page and stays until it is closed.
   var opened = 0, wide = matchMedia('(min-width: 900px)');
   // A long list scrolls by itself, so its end must stay on the screen, below the logo too
-  function fitMenu() { menu.style.setProperty('--above', Math.max(52, Math.round(menu.getBoundingClientRect().top)) + 'px'); }
+  // At the top of the page the visitors stand beside the logo, above the line. Further down the bar is there.
+  function fitMenu() {
+    var top = Math.round(menu.getBoundingClientRect().top);
+    menu.style.setProperty('--above', Math.max(52, top) + 'px');
+    menu.classList.toggle('high', top >= 90);
+  }
   function setMenu(open) {
     if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); if (visitors) askVisitors(); }
     root.classList.toggle('menu-open', open);
