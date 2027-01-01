@@ -73,7 +73,7 @@ A risk is one thing, and the number of deaths is another. Risk is highest at the
 
 If today's risks never changed, one third of all Americans would die in their eighties. The single most common age would be 88. Yet life expectancy at birth is 79.
 
-How can both be right? Life expectancy is an average, and averages are pulled down by early deaths. One person who dies at 20 takes away as much as many who die at 84. So the most usual age of death is nine years later than the figure you see in the news. About one American in four, at these rates, would live to be 90. Two in a hundred would reach 100.
+How can both be right? Life expectancy is an average, and averages are pulled down by early deaths. It takes about twelve people who die at 84 to balance one who dies at 20. So the most usual age of death is nine years later than the figure you see in the news. About one American in four, at these rates, would live to be 90. Two in a hundred would reach 100.
 
 The shape has another meaning. It was not always so narrow. As fewer people die young, deaths are squeezed together at the end. We have not so much stretched life as straightened its path. Most people now walk nearly the whole way, and fall near the same place.
 
