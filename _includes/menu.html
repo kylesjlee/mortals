@@ -6,7 +6,9 @@
 {%- assign current = page.url -%}
 {%- comment -%} The category being read starts open, the others folded. Elsewhere, such as About, the first one is open. {%- endcomment -%}
 {%- assign here = names.first -%}
-{%- if page.layout == "post" -%}{%- assign here = page.category | default: "Other" -%}{%- endif -%}
+{%- assign reading = page -%}
+{%- if page.collection == "fr" -%}{%- include translation.html post=page -%}{%- if other -%}{%- assign reading = other -%}{%- assign current = other.url -%}{%- endif -%}{%- endif -%}
+{%- if page.layout == "post" -%}{%- assign here = reading.category | default: "Other" -%}{%- endif -%}
 {%- if page.layout == "home" and site.posts.first -%}{%- include latest.html -%}{%- assign current = latest.url -%}{%- assign here = latest.category | default: "Other" -%}{%- endif -%}
 {%- assign loose = "" | split: "" -%}
 {%- for p in site.posts -%}{%- unless names contains p.category -%}{%- assign loose = loose | push: p -%}{%- endunless -%}{%- endfor -%}

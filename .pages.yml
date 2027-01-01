@@ -12,11 +12,25 @@ media:
     output: /files
     rename: safe
 
+# The Language menu of an entry. French versions are saved under fr/ and get an FR button on the blog.
+i18n:
+  default: en
+  locales:
+    - en
+    - code: fr
+      label: Français
+
 content:
   - name: posts
     label: Posts
     type: collection
     path: _posts
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: root
+        default: omit
     filename: '{year}-{month}-{day}-{primary}.md'
     view:
       fields: [title, category, date]
@@ -78,6 +92,12 @@ content:
     label: About
     type: file
     path: about.md
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: root
+        default: omit
     fields:
       - name: photo
         label: Photo

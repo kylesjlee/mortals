@@ -39,7 +39,14 @@ a:hover { color: var(--soft); }
 .bar { position: sticky; top: 0; z-index: 2; height: 52px; padding: 0 20px 0 28px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
 .bar div { display: flex; gap: 14px; }
 .bar button, .bar div a { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font: 600 14px/44px var(--sans); text-decoration: none; text-align: left; cursor: pointer; }
-.bar > button { text-align: right; }
+/* FR or EN beside Light or Dark */
+.bar .side { gap: 4px; }
+.bar .side > * { text-align: right; }
+.bar .back, .unwritten:target ~ .bar .go { display: none; }
+.unwritten:target ~ .bar .back { display: block; }
+/* A language that is not written yet: only the title, subtitle and date */
+.unwritten:target ~ main :is(.minutes, #views, .summary, .text, .colab, .tags, .next, .comments, .statement, .contact),
+.unwritten:target ~ main .about, .blank :is(.minutes, .colab, .tags), .blank ~ :is(.next, .comments) { display: none; }
 .bar button:hover, .bar div a:hover, .bar div a[aria-current], .menu-open #menu-button { color: var(--head); }
 .bar .logo { height: 30px; }
 .bar .small { position: absolute; left: 50%; transform: translateX(-50%); color: var(--head); opacity: 0; visibility: hidden; }

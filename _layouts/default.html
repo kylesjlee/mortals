@@ -1,5 +1,13 @@
+{%- comment -%} FR (or EN) beside Light or Dark leads to the other language. Without such a version it leads to #fr (or #en) on the same page, where site.css leaves only the title and subtitle. {%- endcomment -%}
+{%- assign shown = nil -%}{%- assign other = nil -%}
+{%- if page.layout == "home" -%}{%- include latest.html -%}{%- assign shown = latest -%}
+{%- elsif page.layout == "post" or page.layout == "about" -%}{%- assign shown = page -%}{%- endif -%}
+{%- if shown -%}{%- include translation.html post=shown -%}{%- endif -%}
+{%- assign version = other -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign from = shown.lang | default: site.lang -%}{%- assign to = "fr" -%}{%- if from == "fr" -%}{%- assign to = "en" -%}{%- endif -%}
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,15 +25,17 @@
 <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
 {% seo %}
 {% feed_meta %}
-</head>
+{% if version and page.layout != "home" %}<link rel="alternate" hreflang="{{ from }}" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="{{ to }}" href="{{ version.url | absolute_url }}">{% endif %}</head>
 <body>
 {% comment %} The logo leads to About, and from About back to the latest post. {% endcomment %}
 {% if page.layout == "about" %}{% assign logo_url = "/" %}{% assign logo_to = "latest post" %}{% else %}{% assign logo_url = "/about/" %}{% assign logo_to = "about" %}{% endif %}
-<a class="skip" href="#post">Skip to the post</a>
+{% if shown and version == nil %}<span class="unwritten" id="{{ to }}"></span>
+{% endif %}<a class="skip" href="#post">Skip to the post</a>
 <div class="bar">
 <div><button type="button" id="menu-button" aria-controls="menu" aria-expanded="false">Menu</button><a href="{{ '/about/' | relative_url }}"{% if page.layout == "about" %} aria-current="page"{% endif %}>About</a></div>
 <a class="small" href="{{ logo_url | relative_url }}" aria-label="{{ site.title }}, {{ logo_to }}">{% include logo.html id="small" %}</a>
-<button type="button" id="mode-button" aria-label="Switch between light and dark">Dark</button>
+<div class="side">{% if version %}<a href="{{ version.url | relative_url }}" hreflang="{{ to }}">{{ to | upcase }}</a>{% elsif shown %}<a class="go" href="#{{ to }}">{{ to | upcase }}</a><a class="back" href="#">{{ from | upcase }}</a>{% endif %}<button type="button" id="mode-button" aria-label="Switch between light and dark">Dark</button></div>
 </div>
 <header class="top">
 {% if page.layout == "home" %}<h1><a href="{{ logo_url | relative_url }}">{% include logo.html id="top" label=true %}</a></h1>{% else %}<div class="home"><a href="{{ logo_url | relative_url }}" aria-label="{{ site.title }}, {{ logo_to }}">{% include logo.html id="top" %}</a></div>{% endif %}

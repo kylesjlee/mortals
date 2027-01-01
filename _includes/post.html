@@ -1,4 +1,11 @@
 {%- assign post = include.post -%}
+{%- comment -%} A French version brings its own title, subtitle, summary and text. Everything else, such as date, category, tags and comments, comes from the English post. {%- endcomment -%}
+{%- assign base = post -%}
+{%- if post.collection == "fr" -%}{%- include translation.html post=post -%}{%- if other -%}{%- assign base = other -%}{%- endif -%}{%- endif -%}
+{%- assign lang = post.lang | default: site.lang -%}
+{%- assign subtitle = post.subtitle -%}{%- if subtitle == nil or subtitle == "" -%}{%- assign subtitle = base.subtitle -%}{%- endif -%}
+{%- assign written = include.text | strip -%}
+{%- capture day -%}{%- if lang == "fr" -%}{%- assign months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}{%- assign month = base.date | date: "%-m" | minus: 1 -%}{%- assign number = base.date | date: "%-d" -%}{{ number }}{% if number == "1" %}er{% endif %} {{ months[month] }} {{ base.date | date: "%Y" }}{%- else -%}{{ base.date | date: "%b %-d, %Y" }}{%- endif -%}{%- endcapture -%}
 {%- comment -%} Pictures are written as /images/name.png. This adds the blog's address in front. {%- endcomment -%}
 {%- assign image_to = 'src="' | append: site.baseurl | append: '/images/' -%}
 {%- assign text = include.text | replace: 'src="/images/', image_to -%}
@@ -6,11 +13,13 @@
 {%- for p in site.posts -%}
 {%- if passed -%}
 {%- unless older -%}{%- assign older = p -%}{%- endunless -%}
-{%- if p.category == post.category -%}{%- assign next = p -%}{%- break -%}{%- endif -%}
+{%- if p.category == base.category -%}{%- assign next = p -%}{%- break -%}{%- endif -%}
 {%- endif -%}
-{%- if p.url == post.url -%}{%- assign passed = true -%}{%- endif -%}
+{%- if p.url == base.url -%}{%- assign passed = true -%}{%- endif -%}
 {%- endfor -%}
 {%- unless next -%}{%- assign next = older -%}{%- endunless -%}
+{%- assign next_category = next.category -%}
+{%- if next and post.collection == "fr" -%}{%- include translation.html post=next -%}{%- if other -%}{%- assign next = other -%}{%- endif -%}{%- endif -%}
 {%- comment -%} The summary box: each line is a paragraph, "- " starts a list, **words** are bold and ==words== are highlighted. {%- endcomment -%}
 {%- capture line %}
 {% endcapture -%}
@@ -23,21 +32,21 @@
 {%- capture summary -%}{%- for part in parts -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<mark>{{ part }}</mark>{%- else -%}{{ part }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
 {%- else -%}{%- assign summary = parts | join: "==" -%}{%- endif -%}
 {%- endif -%}
-<article>
+<article{% if post.collection == "fr" and written == "" %} class="blank"{% endif %}{% if lang != site.lang %} lang="{{ lang }}"{% endif %}>
 <header class="title">
-{% if post.category %}<span class="category">{{ post.category }}</span>{% endif %}
+{% if base.category %}<span class="category" lang="en">{{ base.category }}</span>{% endif %}
 {% if include.home %}<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>{% else %}<h1>{{ post.title }}</h1>{% endif %}
-{% if post.subtitle and post.subtitle != "" %}<p class="subtitle">{{ post.subtitle }}</p>{% endif %}
-<p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span>{{ text | strip_html | number_of_words | plus: 239 | divided_by: 240 | at_least: 1 }} min read</span><span id="views" hidden></span></p>
-{% if summary != "" %}<section class="summary" aria-label="Summary"><strong>Summary</strong>{{ summary }}</section>{% endif %}
+{% if subtitle and subtitle != "" %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+<p class="meta"><time datetime="{{ base.date | date_to_xmlschema }}">{{ day }}</time><span class="minutes">{{ text | strip_html | number_of_words | plus: 239 | divided_by: 240 | at_least: 1 }} {% if lang == "fr" %}min de lecture{% else %}min read{% endif %}</span><span id="views" hidden></span></p>
+{% if summary != "" %}<section class="summary" aria-label="{% if lang == "fr" %}Résumé{% else %}Summary{% endif %}"><strong>{% if lang == "fr" %}Résumé{% else %}Summary{% endif %}</strong>{{ summary }}</section>{% endif %}
 </header>
 <div class="text">
 {{ text }}
 </div>
-{% if post.colab and post.colab != "" %}<p class="colab"><a href="{{ post.colab }}">Open the experiment in Colab</a></p>{% endif %}
-{% if post.files.size > 0 %}<p class="tags"><span>Data</span>{% for file in post.files %}<a href="{{ file | relative_url }}" download>{{ file | split: "/" | last }}</a>{% endfor %}</p>{% endif %}
-{% assign tags = post.tags | join: "|" | split: "|" %}{% if tags.size > 0 %}<p class="tags"><span>Tags</span>{% for tag in tags %}<button type="button" data-tag="{{ tag | escape }}">{{ tag }}</button>{% endfor %}</p>{% endif %}
+{% if base.colab and base.colab != "" %}<p class="colab"><a href="{{ base.colab }}">{% if lang == "fr" %}Ouvrir l’expérience dans Colab{% else %}Open the experiment in Colab{% endif %}</a></p>{% endif %}
+{% if base.files.size > 0 %}<p class="tags"><span>{% if lang == "fr" %}Données{% else %}Data{% endif %}</span>{% for file in base.files %}<a href="{{ file | relative_url }}" download>{{ file | split: "/" | last }}</a>{% endfor %}</p>{% endif %}
+{% assign tags = base.tags | join: "|" | split: "|" %}{% if tags.size > 0 %}<p class="tags"><span>Tags</span>{% for tag in tags %}<button type="button" data-tag="{{ tag | escape }}">{{ tag }}</button>{% endfor %}</p>{% endif %}
 </article>
-{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>{% if next.category %}Next in {{ next.category }}{% else %}Next{% endif %}</span><strong>{{ next.title }}</strong></a>{% endif %}
-{% if site.comments_url and site.comments_url != "" %}{% include comments.html post=post %}{% endif %}
+{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>{% if lang == "fr" %}À suivre{% if next_category %} · {{ next_category }}{% endif %}{% elsif next_category %}Next in {{ next_category }}{% else %}Next{% endif %}</span><strong>{{ next.title }}</strong></a>{% endif %}
+{% if site.comments_url and site.comments_url != "" %}{% include comments.html post=base %}{% endif %}
 {% assign all = summary | append: text %}{% if all contains '\(' or all contains '\[' %}{% include math.html %}{% endif %}

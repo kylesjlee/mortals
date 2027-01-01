@@ -1,0 +1,10 @@
+{%- comment -%} Finds the other language version of include.post and puts it in "other". The French version of a post is the file with the same name in fr/_posts, and of About it is fr/about.md. {%- endcomment -%}
+{%- assign other = nil -%}
+{%- if include.post.layout == "about" -%}
+{%- assign file = "fr/about.md" -%}{%- if include.post.lang == "fr" -%}{%- assign file = "about.md" -%}{%- endif -%}
+{%- for p in site.pages -%}{%- if p.path == file -%}{%- assign other = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- else -%}
+{%- assign file = include.post.relative_path | split: "/" | last -%}
+{%- if include.post.collection == "fr" -%}{%- assign versions = site.posts -%}{%- else -%}{%- assign versions = site.fr -%}{%- endif -%}
+{%- for p in versions -%}{%- assign name = p.relative_path | split: "/" | last -%}{%- if name == file -%}{%- assign other = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}

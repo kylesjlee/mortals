@@ -24,6 +24,12 @@ kramdown:
   input: GFM
   hard_wrap: false
 
+# French versions of posts. The files are in fr/_posts; _fr is a link to that folder.
+collections:
+  fr:
+    output: true
+    permalink: /fr/:title/
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
@@ -35,8 +41,24 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+      type: fr
+    values:
+      layout: post
+      lang: fr
+      sitemap: false
+  - scope:
+      path: fr/about.md
+    values:
+      layout: about
+      title: À propos
+      permalink: /fr/about/
+      lang: fr
+      sitemap: false
 
 exclude:
+  - fr/_posts
   - Gemfile
   - Gemfile.lock
   - README.md

@@ -1,10 +1,12 @@
 ---
 layout: default
 ---
+{%- assign photo = page.photo -%}{%- assign alt = page.photo_alt -%}
+{%- if page.lang == "fr" -%}{%- include translation.html post=page -%}{%- assign alt = alt | default: other.photo_alt -%}{%- unless photo and photo != "" -%}{%- assign photo = other.photo -%}{%- endunless -%}{%- endif -%}
 <div class="title plain"><h1>{{ page.title }}</h1></div>
-<div class="about{% if page.photo and page.photo != "" %} with-photo{% endif %}">
-{% if page.photo and page.photo != "" %}<figure><img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | escape }}" width="960" height="1280">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
+<div class="about{% if photo and photo != "" %} with-photo{% endif %}">
+{% if photo and photo != "" %}<figure><img src="{{ photo | relative_url }}" alt="{{ alt | escape }}" width="960" height="1280">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
 <div class="text">{{ content | strip }}</div>
 </div>
 <p class="statement">{{ site.statement }}</p>
-{% if site.email and site.email != "" %}<p class="contact">For questions about the posts, email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
+{% if site.email and site.email != "" %}<p class="contact">{% if page.lang == "fr" %}Pour toute question sur les articles, écrivez-moi à{% else %}For questions about the posts, email me at{% endif %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
