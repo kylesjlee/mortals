@@ -178,19 +178,21 @@ html:not(.js) .comments { display: none; }
 .comments .note { margin: 0; }
 .comments .trap { position: absolute; left: -9999px; width: 1px; }
 /* On About: the statement in the same box as a summary, then the address for questions */
-.statement { margin: 24px -20px 0; padding: 18px 20px 20px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.43; }
+.statement { margin: 32px -20px 0; padding: 18px 20px 20px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.43; }
 .contact { margin: 24px 0 0; font-size: 18px; line-height: 1.43; overflow-wrap: break-word; }
 .contact a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.text:not(:has(*)) + .statement { margin-top: 0; }
 
-.foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 0 20px; font: 14px var(--sans); color: var(--soft); }
+.foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 0 16px; font: 14px var(--sans); color: var(--soft); }
 .foot p { margin: 0 auto 0 0; line-height: 44px; }
-.foot span { display: flex; gap: 20px; }
+.foot span { display: flex; gap: 16px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 
-.about figure { margin: 0 0 32px; }
+/* The photo stays small, in its own column, with the introduction beside it */
+.about.with-photo { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 18px; align-items: start; }
+.about figure { margin: 5px 0 0; }
 .about img { display: block; width: 100%; height: auto; }
-.about figcaption { margin-top: 10px; color: var(--soft); font: 14px/1.5 var(--sans); }
+.about figcaption { margin-top: 8px; color: var(--soft); font: 13px/1.4 var(--sans); }
+@media (min-width: 600px) { .about.with-photo { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; } }
 
 /* Phone and tablet: Menu opens the list over the page, so nothing but the post's own links and comments follows the post */
 @media (max-width: 899.98px) {
@@ -227,8 +229,6 @@ html:not(.js) .comments { display: none; }
   main { position: relative; flex: 1 0 auto; padding-top: 30px; }
   main::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--line) - var(--post)); border-left: 1px solid var(--rule); }
   .js:not(.menu-open) main::before { opacity: 0; }
-  .about.with-photo { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 36px; align-items: start; }
-  .about.with-photo > div { margin-top: -8px; }
 }
 @media (max-width: 700px) {
   .bar { padding: 0 20px; }
