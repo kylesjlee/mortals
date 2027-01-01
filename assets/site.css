@@ -192,11 +192,17 @@ html:not(.js) .comments { display: none; }
 .about figure { margin: 5px 0 0; }
 .about img { display: block; width: 100%; height: auto; }
 .about figcaption { margin-top: 8px; color: var(--soft); font: 13px/1.4 var(--sans); }
-/* On a phone the photo runs the full width, cut to a landscape shape, and the introduction follows it in whole lines */
+/* On a phone a small square, cut close around the face, stands beside the greeting and the caption.
+   The rest of the introduction follows at full width. A new photo may need other numbers in .photo img. */
 @media (max-width: 599.98px) {
-  .about.with-photo { display: block; }
-  .with-photo figure { margin: 0 0 24px; }
-  .with-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 100%; }
+  .about.with-photo { grid-template-columns: 116px minmax(0, 1fr); gap: 0 20px; }
+  .with-photo figure, .with-photo .text { display: contents; }
+  .photo { grid-row: 1 / span 2; position: relative; height: 116px; overflow: hidden; }
+  .photo img { position: absolute; top: -143%; left: -43%; width: 220%; max-width: none; }
+  .with-photo figcaption { grid-area: 2 / 2; }
+  .with-photo .text > * { grid-column: 1 / -1; }
+  .with-photo .text > :first-child { grid-area: 1 / 2; align-self: end; margin: 0; text-wrap: balance; }
+  .with-photo .text > :nth-child(2) { margin-top: 24px; }
 }
 
 /* Phone and tablet: Menu opens the list over the page, so nothing but the post's own links and comments follows the post */
