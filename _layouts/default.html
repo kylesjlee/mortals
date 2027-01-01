@@ -1,4 +1,4 @@
-{%- comment -%} FR (or EN) beside Light or Dark leads to the other language. Without such a version it leads to #fr (or #en) on the same page, where site.css leaves only the title and subtitle. {%- endcomment -%}
+{%- comment -%} FR (or EN) beside Light or Dark leads to the other language. Without such a version it leads to #fr (or #en) on the same page, where site.css leaves only the title, the subtitle and a line that the translation is in preparation. {%- endcomment -%}
 {%- assign shown = nil -%}{%- assign other = nil -%}
 {%- if page.layout == "home" -%}{%- include latest.html -%}{%- assign shown = latest -%}
 {%- elsif page.layout == "post" or page.layout == "about" -%}{%- assign shown = page -%}{%- endif -%}
@@ -44,7 +44,8 @@
 {% include menu.html %}
 <main id="post">
 {{ content }}
-</main>
+{% if shown and version == nil or page.collection == "fr" %}{% assign missing = to %}{% if version %}{% assign missing = from %}{% endif %}<p class="notice" lang="{{ missing }}">{% if missing == "fr" %}Traduction en préparation.{% else %}Translation in preparation.{% endif %}</p>
+{% endif %}</main>
 {% assign by = page.author | default: site.author %}<footer class="foot">{% if by == site.author %}<p>&copy; {{ site.time | date: "%Y" }} {{ site.author }}. All rights reserved.</p>{% endif %}<span><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span></footer>
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>

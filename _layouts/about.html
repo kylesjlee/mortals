@@ -8,5 +8,5 @@ layout: default
 {% if photo and photo != "" %}<figure><img src="{{ photo | relative_url }}" alt="{{ alt | escape }}" width="960" height="1280">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
 <div class="text">{{ content | strip }}</div>
 </div>
-<p class="statement">{{ site.statement }}</p>
+<p class="statement">{% if page.lang == "fr" %}{{ site.statement_fr | default: site.statement }}{% else %}{{ site.statement }}{% endif %}</p>
 {% if site.email and site.email != "" %}<p class="contact">{% if page.lang == "fr" %}Pour toute question sur les articles, écrivez-moi à{% else %}For questions about the posts, email me at{% endif %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
