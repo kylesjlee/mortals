@@ -10,18 +10,18 @@
 /* Colours. Everything is black, white and grey, except the yellow in the summary box. */
 :root {
   color-scheme: light;
-  --bg: #ffffff; --head: #111111; --ink: #242424; --soft: #5a5a5a; --rule: #dddddd; --wash: #f4f4f4; --box: #f6f6f6; --sun: #ffe44d;
+  --bg: #ffffff; --head: #111111; --ink: #242424; --soft: #5a5a5a; --rule: #dddddd; --wash: #f4f4f4; --box: #f8f8f7; --sun: #ead98f; --mark: #fdf3c4;
   --serif: "Source Serif 4", Georgia, "Times New Roman", "Apple SD Gothic Neo", serif;
   --sans: "Libre Franklin", "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
 }
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --bg: #181818; --head: #dededa; --ink: #b9b9b5; --soft: #8f8f8b; --rule: #353535; --wash: #222222; --box: #222222; --sun: #cdb34f;
+  --bg: #181818; --head: #dededa; --ink: #b9b9b5; --soft: #8f8f8b; --rule: #353535; --wash: #222222; --box: #1f1f1e; --sun: #5f5635; --mark: #3a3522;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
     color-scheme: dark;
-    --bg: #181818; --head: #dededa; --ink: #b9b9b5; --soft: #8f8f8b; --rule: #353535; --wash: #222222; --box: #222222; --sun: #cdb34f;
+    --bg: #181818; --head: #dededa; --ink: #b9b9b5; --soft: #8f8f8b; --rule: #353535; --wash: #222222; --box: #1f1f1e; --sun: #5f5635; --mark: #3a3522;
   }
 }
 
@@ -90,30 +90,29 @@ html:not(.js) .find { display: none; }
 /* The post */
 main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .title { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
-.title h1, .title h2 { margin: 0; color: var(--head); font-size: 42px; line-height: 1.14; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: break-word; }
+.title h1, .title h2 { margin: 0; color: var(--head); font-size: 42px; line-height: 1.14; font-weight: 700; letter-spacing: -.015em; text-wrap: pretty; overflow-wrap: break-word; }
 .title h2 a { text-decoration: none; }
 .title h2 a:hover { color: inherit; }
 .title.plain h1 { font-weight: 400; }
-.title .subtitle { margin: 0; color: var(--soft); font-size: 21px; line-height: 1.4; text-wrap: balance; }
+.title .subtitle { margin: 0; color: var(--soft); font-size: 21px; line-height: 1.4; text-wrap: pretty; }
 .title .category { color: var(--head); font: 700 14px/1.3 var(--sans); }
 .title .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--soft); font: 14px/1.3 var(--sans); }
 
-/* Summary box, between the date and the text */
-.summary { margin-top: 14px; padding: 20px 20px 24px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.5; overflow-wrap: break-word; }
-.summary > * { margin: 10px 0 0; text-wrap: pretty; }
+/* Summary box, between the date and the text. It reaches out by its padding, so its words start where the text starts. */
+.summary { margin: 14px -20px 0; padding: 20px 20px 24px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.5; overflow-wrap: break-word; }
+.summary > * { margin: 10px 0 0; }
 .summary > strong { display: block; margin: 0; }
 .summary strong { color: var(--head); }
 .summary ul, .summary ol { padding-left: 1.2em; }
 .summary li + li { margin-top: 6px; }
 .summary li p { margin: 0; }
 .summary a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.summary mark { padding: 2px 4px; background: var(--sun); color: #111111; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.summary mark { padding: 2px 0; box-shadow: -3px 0 var(--mark), 3px 0 var(--mark); background: var(--mark); color: var(--head); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .summary mark * { color: inherit; }
 
 .text { font-size: 18px; line-height: 1.7; overflow-wrap: break-word; }
 .text > * { margin: 24px 0 0; }
 .text > :first-child { margin-top: 0; }
-.text p, .text li { text-wrap: pretty; }
 .text a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .text h1, .text h2, .text h3, .text h4 { color: var(--head); line-height: 1.25; font-weight: 700; text-wrap: balance; }
 .text h1, .text h2 { margin-top: 48px; font-size: 25px; }
@@ -218,7 +217,7 @@ html:not(.js) .comments { display: none; }
   .title h1, .title h2 { font-size: 32px; line-height: 1.15; }
   .title .subtitle { font-size: 19px; line-height: 1.4; }
   .text, .statement { font-size: 17px; line-height: 1.65; }
-  .summary { padding: 18px 16px 22px; font-size: 17px; }
+  .summary { padding: 18px 20px 22px; font-size: 17px; }
   .text h1, .text h2 { margin-top: 44px; font-size: 24px; }
   .text h3, .text h4 { margin-top: 36px; font-size: 20px; }
   .text pre { font-size: 16px; margin-left: -20px; margin-right: -20px; }
