@@ -1,7 +1,9 @@
 ---
 title: What the Brain Loses When the Blood Stops
 subtitle: Consciousness goes in seconds. Within minutes, the chemistry that keeps a cell in shape begins to fail.
-summary: The brain stores almost no fuel, so consciousness fades about 20 seconds after the heart loses its rhythm. The damage that follows takes hours and days, and that delay leaves time to look for ways to stop it.
+summary: |-
+  **The brain stores almost no fuel.** Consciousness fades about 20 seconds after the heart loses its rhythm.
+  ==The damage that follows takes hours and days, and that delay leaves time to look for ways to stop it.==
 date: 2027-01-01
 category: Biochemistry
 tags: [Sample, Brain, Cell death]

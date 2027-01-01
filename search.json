@@ -1,4 +1,4 @@
 ---
 ---
-{ {% for post in site.posts %}{{ post.url | relative_url | jsonify }}: {{ post.title | append: " " | append: post.subtitle | append: " " | append: post.summary | append: " " | append: post.content | strip_html | normalize_whitespace | jsonify }}{% unless forloop.last %},
+{ {% for post in site.posts %}{% assign summary = post.summary | replace: "**", "" | replace: "==", "" %}{{ post.url | relative_url | jsonify }}: {{ post.title | append: " " | append: post.subtitle | append: " " | append: summary | append: " " | append: post.content | strip_html | normalize_whitespace | jsonify }}{% unless forloop.last %},
 {% endunless %}{% endfor %} }

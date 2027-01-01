@@ -37,7 +37,7 @@ content:
       - name: summary
         label: Summary
         type: text
-        description: Optional. Appears in a coloured box above the post. One line becomes a short paragraph. Several lines become a list, one point for each line.
+        description: "Optional. Appears in a box above the post. Each line is a paragraph, and a line that starts with - is a list point. **words** makes bold, ==words== marks them in yellow."
       - name: date
         label: Date
         type: date

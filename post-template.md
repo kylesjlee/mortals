@@ -32,12 +32,11 @@ A claim that needs a source.[^1]
 
 Math inside a sentence: $$e^{-x}$$
 
-For the coloured summary box, write one line after "summary:" at the top.
-For a list, write it like this, one point on each line:
+For the summary box, replace summary: "" at the top with this. Each line is a paragraph.
 
 summary: |-
-  First point
-  Second point
+  **A bold opening.** Then the main point.
+  ==One sentence marked in yellow.==
 
 If the post has a Colab experiment, paste its link after "colab:" at the top.
 -->
