@@ -48,7 +48,7 @@ content:
         type: select
         required: true
         options:
-          values: [The Big Picture, Drug Discovery, Biochemistry, Reference,AI in Medicine]
+          values: [The Big Picture, Drug Discovery, Biochemistry, Reference,AI in Modern Medicine]
       - name: tags
         label: Tags
         type: string
