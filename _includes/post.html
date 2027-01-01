@@ -43,6 +43,7 @@
 <div class="text">
 {{ text }}
 </div>
+{% if site.comments_url and site.comments_url != "" %}<button type="button" class="moved" id="moved" aria-pressed="false">{% include sun.html %}<span>{% if lang == "fr" %}Émouvant{% else %}Moved me{% endif %}</span><span id="moved-count"></span></button>{% endif %}
 {% if base.colab and base.colab != "" %}<p class="colab"><a href="{{ base.colab }}">{% if lang == "fr" %}Ouvrir l’expérience dans Colab{% else %}Open the experiment in Colab{% endif %}</a></p>{% endif %}
 {% if base.files.size > 0 %}<p class="tags"><span>{% if lang == "fr" %}Données{% else %}Data{% endif %}</span>{% for file in base.files %}<a href="{{ file | relative_url }}" download>{{ file | split: "/" | last }}</a>{% endfor %}</p>{% endif %}
 {% assign tags = base.tags | join: "|" | split: "|" %}{% if tags.size > 0 %}<p class="tags"><span>Tags</span>{% for tag in tags %}<button type="button" data-tag="{{ tag | escape }}">{{ tag }}</button>{% endfor %}</p>{% endif %}

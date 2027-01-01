@@ -1,4 +1,4 @@
-// Reads and sends comments and counts views. Both live in Kyle's Google Sheet; see comments.gs.
+// Reads and sends comments, and counts views and "Moved me". All of it lives in Kyle's Google Sheet; see comments.gs.
 (function () {
   var box = document.querySelector('.comments');
   var list = box.querySelector('ol'), form = box.querySelector('form');
@@ -24,6 +24,28 @@
     return response.json();
   }
 
+  // "Moved me". Each browser can press it once per post.
+  var movedButton = document.getElementById('moved'), key = 'moved ' + post, pressed = false;
+  try { pressed = !!localStorage.getItem(key); } catch (e) {}
+  function showMoved(count) {
+    document.getElementById('moved-count').textContent = count ? count.toLocaleString('en-US') : '';
+    movedButton.dataset.count = count;
+    movedButton.setAttribute('aria-pressed', String(pressed));
+    movedButton.classList.add('known');
+  }
+  movedButton.addEventListener('click', function () {
+    if (pressed) return;
+    var before = Number(movedButton.dataset.count);
+    pressed = true;
+    showMoved(before + 1);
+    fetch(url + '?post=' + encodeURIComponent(post) + '&moved=1').then(read).then(function (data) {
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+      showMoved(Math.max(data.moved, 1));
+      // The menu shows the sum of all posts
+      document.dispatchEvent(new CustomEvent('moved', { detail: data.allMoved }));
+    }).catch(function () { pressed = false; showMoved(before); });
+  });
+
   // A reader counts once per visit, so reloading the page adds nothing
   var visit = 'seen ' + post, first = true;
   try { first = !sessionStorage.getItem(visit); } catch (e) {}
@@ -31,6 +53,7 @@
     data.comments.forEach(show);
     if (data.views) say(document.getElementById('views'), data.views.toLocaleString('en-US') + (data.views === 1 ? ' view' : ' views'));
     try { sessionStorage.setItem(visit, '1'); } catch (e) {}
+    if (data.moved >= 0) showMoved(data.moved);
   }).catch(function () { say(state, 'The comments could not be loaded.'); });
 
   var problems = { long: 'This comment is too long.', busy: 'Too many comments right now. Please try again in an hour.', empty: 'Please write a comment first.' };

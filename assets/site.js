@@ -23,27 +23,28 @@
   systemDark.addEventListener('change', showMode);
   showMode();
 
-  // Visitors. Each browser counts once. The sheet behind the comments keeps the number under the name /visitors/.
-  // It is asked for on the first visit, and after that only when the menu opens.
-  var visitors = document.getElementById('visitors'), asked = false, count = 0;
-  try { count = Number(localStorage.getItem('visitors')) || 0; } catch (e) {}
-  function showVisitors() {
-    if (!count) return;
-    visitors.querySelector('span').textContent = count.toLocaleString('en-US') + (count === 1 ? ' visitor' : ' visitors');
+  // Visitors, and "Moved me" of all posts together. Each browser counts once as a visitor. The sheet behind
+  // the comments keeps the number under the name /visitors/. It is asked for on the first visit, and after that
+  // only when the menu opens.
+  var visitors = document.getElementById('visitors'), asked = false, seen = null;
+  try { seen = JSON.parse(localStorage.getItem('visitors')); } catch (e) {}
+  function showVisitors(count, moved) {
+    seen = { count: count, moved: moved };
+    save('visitors', JSON.stringify(seen));
+    visitors.querySelector('span').textContent = 'Visitors ' + count.toLocaleString('en-US') + ' · Moved me ' + moved.toLocaleString('en-US');
     visitors.classList.add('known');
   }
   function askVisitors() {
-    if (!visitors || asked) return;
+    if (asked) return;
     asked = true;
-    fetch(visitors.dataset.url + '?post=' + encodeURIComponent('/visitors/') + (count ? '' : '&view=1')).then(function (response) { return response.json(); }).then(function (data) {
-      if (!(data.views > 0)) return;
-      count = data.views;
-      save('visitors', count);
-      showVisitors();
+    fetch(visitors.dataset.url + '?post=' + encodeURIComponent('/visitors/') + (seen ? '' : '&view=1')).then(function (response) { return response.json(); }).then(function (data) {
+      if (data.views > 0) showVisitors(data.views, data.allMoved || 0);
     }).catch(function () { asked = false; });
   }
-  if (visitors) showVisitors();
-  if (!count) askVisitors();
+  if (visitors) {
+    if (seen) showVisitors(seen.count, seen.moved); else askVisitors();
+    document.addEventListener('moved', function (e) { if (seen) showVisitors(seen.count, e.detail); });
+  }
 
   // Menu. Closed on every visit, so the post comes first. On a computer the list opens beside the post
   // and closes once reading starts. On a narrow screen it opens over the page and stays until it is closed.
@@ -51,7 +52,7 @@
   // A long list scrolls by itself, so its end must stay on the screen, below the logo too
   function fitMenu() { menu.style.setProperty('--above', Math.max(52, Math.round(menu.getBoundingClientRect().top)) + 'px'); }
   function setMenu(open) {
-    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); askVisitors(); }
+    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); if (visitors) askVisitors(); }
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.textContent = open && !wide.matches ? 'Close' : 'Menu';

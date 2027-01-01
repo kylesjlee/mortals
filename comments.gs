@@ -1,5 +1,5 @@
 /**
- * Comments and view counts for the blog, kept in the Google Sheet this script belongs to.
+ * Comments and counts for the blog, kept in the Google Sheet this script belongs to.
  * A comment is on the blog while its box in the "Show" column is ticked.
  * Untick the box to hide it, or delete the row to remove it.
  * @OnlyCurrentDoc
@@ -15,32 +15,41 @@ const PER_HOUR = 30;
 const EMAILS_PER_HOUR = 5;
 const MOST_POSTS = 2000;
 const COMMENTS = ['Show', 'Time', 'Post', 'Name', 'Comment'];
-const VIEWS = ['Post', 'Views'];
+const VIEWS = ['Post', 'Views', 'Moved me'];
 
-// The blog asks for the comments and the views of one post
+// The blog asks for the comments and the counts of one post
 function doGet(e) {
   const post = String((e && e.parameter.post) || '');
+  const count = isPost(post) ? counts(post, e.parameter.view === '1', e.parameter.moved === '1') : [0, 0, 0];
   return answer({
-    views: isPost(post) ? views(post, e.parameter.view === '1') : 0,
+    views: count[0],
+    moved: count[1],
+    allMoved: count[2],
     comments: rowsOf(tab('Comments', COMMENTS))
       .filter(row => row[0] === true && plain(row[2]) === post)
       .map(row => ({ time: new Date(row[1]).getTime(), name: plain(row[3]), text: plain(row[4]) }))
   });
 }
 
-// How often a post was opened. add: this is a new visit.
-function views(post, add) {
+// How often a post was opened, and how many readers pressed "Moved me".
+// The third number is "Moved me" of all posts together. The row /visitors/ holds how many people have come to the blog.
+function counts(post, view, moved) {
+  const add = view || moved;
   const lock = LockService.getScriptLock();
   // When many people arrive at once, a visit may go uncounted, but the page never waits long
   const mine = add && lock.tryLock(5000);
   try {
     const sheet = tab('Views', VIEWS), rows = rowsOf(sheet);
     const at = rows.findIndex(row => plain(row[0]) === post);
-    const count = (at < 0 ? 0 : Number(rows[at][1]) || 0) + (mine ? 1 : 0);
-    if (mine && at >= 0) sheet.getRange(at + 2, 2).setValue(count);
-    else if (mine && rows.length < MOST_POSTS) sheet.appendRow([safe(post), count]);
-    if (mine) SpreadsheetApp.flush();
-    return count;
+    const count = [1, 2].map(column => at < 0 ? 0 : Number(rows[at][column]) || 0);
+    const all = rows.reduce((sum, row) => sum + (Number(row[2]) || 0), 0);
+    if (!mine) return [...count, all];
+    if (view) count[0]++;
+    if (moved) count[1]++;
+    if (at >= 0) sheet.getRange(at + 2, 2, 1, 2).setValues([count]);
+    else if (rows.length < MOST_POSTS) sheet.appendRow([safe(post), count[0], count[1]]);
+    SpreadsheetApp.flush();
+    return [...count, all + (moved ? 1 : 0)];
   } finally {
     if (mine) lock.releaseLock();
   }

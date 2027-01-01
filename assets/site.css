@@ -47,8 +47,8 @@ a:hover { color: var(--soft); }
 /* A language that is not written yet: only the title, subtitle, date and a line that says so */
 .notice { display: none; margin: 0; color: var(--soft); font-size: 18px; line-height: var(--leading); }
 .unwritten:target ~ main .notice, .blank ~ .notice { display: block; }
-.unwritten:target ~ main :is(.minutes, #views, .summary, .text, .colab, .tags, .next, .comments, .statement, .contact),
-.unwritten:target ~ main .about, .blank :is(.minutes, .colab, .tags), .blank ~ :is(.next, .comments) { display: none; }
+.unwritten:target ~ main :is(.minutes, #views, .summary, .text, .moved, .colab, .tags, .next, .comments, .statement, .contact),
+.unwritten:target ~ main .about, .blank :is(.minutes, .moved, .colab, .tags), .blank ~ :is(.next, .comments) { display: none; }
 .bar button:hover, .bar div a:hover, .bar div a[aria-current], .menu-open #menu-button { color: var(--head); }
 .bar .logo { height: 30px; }
 .bar .small { position: absolute; left: 50%; transform: translateX(-50%); color: var(--head); opacity: 0; visibility: hidden; }
@@ -90,8 +90,9 @@ html:not(.js) .bar { visibility: hidden; }
 .find input:focus { border-color: var(--soft); outline: 0; }
 .find p { padding-top: 12px; }
 /* How many people have come. The space is kept while the number loads, so the field below does not move. */
-.find .visitors { min-height: 18px; margin: 0 0 10px; padding: 0; color: var(--soft); font: 13px/18px var(--sans); visibility: hidden; }
+.find .visitors { min-height: 36px; margin: 0 0 10px; padding: 0; color: var(--soft); font: 13px/18px var(--sans); visibility: hidden; }
 .find .visitors.known { visibility: visible; }
+.visitors span { display: block; }
 .find strong { margin: 0 12px 0 4px; color: var(--head); }
 .find button { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .find button:hover { color: var(--head); }
@@ -162,6 +163,16 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 
 .colab { margin: 44px 0 0; font: 600 16px/1.5 var(--sans); }
 .colab a { text-underline-offset: 4px; }
+/* "Moved me", after the text. The space is kept until the count is known. */
+.moved { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 40px 0 0; padding: 0 16px 0 13px; border: 1px solid var(--rule); background: none; color: var(--ink); font: 14px/1.3 var(--sans); cursor: pointer; visibility: hidden; }
+.moved.known { visibility: visible; }
+.moved svg { flex: none; fill: none; stroke: var(--soft); stroke-width: 1.5; }
+.moved:hover { border-color: var(--soft); color: var(--head); }
+.moved[aria-pressed="true"] { border-color: var(--sun); background: var(--box); color: var(--ink); cursor: default; }
+.moved[aria-pressed="true"] svg { stroke: var(--sun); }
+.moved[aria-pressed="true"] .sun { fill: var(--sun); }
+#moved-count { color: var(--soft); }
+#moved-count:empty, html:not(.js) .moved { display: none; }
 .tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin: 44px 0 0; color: var(--soft); font: 14px/1.5 var(--sans); }
 .tags :is(button, a) { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .tags :is(button, a):hover { color: var(--head); }
@@ -234,8 +245,6 @@ html:not(.js) .comments { display: none; }
   /* The list fills its column up to the line, with the same space on both sides. The search field stays, the list scrolls. */
   body { --gap: clamp(16px, 2vw, 28px); --post: max(250px, calc((100vw - 680px) / 2)); --line: min(306px, calc(var(--post) - 14px)); }
   .menu > div { width: var(--line); max-height: calc(100vh - var(--above, 52px)); margin: 0; padding: 30px var(--gap) 0 28px; gap: 8px; }
-  /* On the line above the field, which stays level with the top of the post */
-  .menu > div:has(.visitors) { padding-top: 2px; }
   .find .visitors { font-size: 12px; }
   .find { flex: none; }
   .lists { position: relative; min-height: 0; margin-right: calc(-1 * var(--gap)); padding: 0 var(--gap) 20px 0; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -264,4 +273,4 @@ html:not(.js) .comments { display: none; }
   .text pre { font-size: 16px; margin-left: -20px; margin-right: -20px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar, .menu, .bar .small, main::before { transition: none; } }
-@media print { .bar, .menu, .foot, .next, .colab, .comments form { display: none; } }
+@media print { .bar, .menu, .foot, .next, .moved, .colab, .comments form { display: none; } }
