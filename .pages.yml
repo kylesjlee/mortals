@@ -34,6 +34,10 @@ content:
         label: Subtitle
         type: string
         description: Optional. Appears between the title and the date.
+      - name: summary
+        label: Summary
+        type: text
+        description: Optional. Appears in a coloured box above the post. One line becomes a short paragraph. Several lines become a list, one point for each line.
       - name: date
         label: Date
         type: date

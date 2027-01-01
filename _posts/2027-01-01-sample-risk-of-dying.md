@@ -1,6 +1,10 @@
 ---
 title: The Risk of Dying Doubles Every Eight Years
 subtitle: Two centuries ago an actuary found a rule hidden in tables of deaths. It still holds for much of adult life.
+summary: |-
+  After early adulthood, the risk of dying grows by multiplying, not by adding.
+  In several populations it doubles about every eight years after the age of 40.
+  The rule stops in childhood and in very old age, and it does not explain why a body wears out.
 date: 2027-01-01
 category: The Big Picture
 tags: [Sample, Mortality, Statistics]

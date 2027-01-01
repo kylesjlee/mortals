@@ -1,6 +1,10 @@
 ---
 title: Nine in Ten Drugs That Enter Human Trials Fail
 subtitle: The steepest drop comes in the middle, when a drug first has to prove that it works.
+summary: |-
+  Of the drugs that entered a first human trial, 10.4 percent could expect to be approved.
+  Phase 2, the first real test of whether a drug works, stops the most.
+  Cancer drugs did worse than the rest, at 6.7 percent.
 date: 2027-01-01
 category: Drug Discovery
 tags: [Sample, Clinical trials, Statistics]

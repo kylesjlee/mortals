@@ -1,6 +1,7 @@
 ---
 title: What the Brain Loses When the Blood Stops
 subtitle: Consciousness goes in seconds. Within minutes, the chemistry that keeps a cell in shape begins to fail.
+summary: The brain stores almost no fuel, so consciousness fades about 20 seconds after the heart loses its rhythm. The damage that follows takes hours and days, and that delay leaves time to look for ways to stop it.
 date: 2027-01-01
 category: Biochemistry
 tags: [Sample, Brain, Cell death]
@@ -12,7 +13,7 @@ The brain keeps no real store of fuel. It lives on what the blood brings, and wh
 Consciousness fades about 20 seconds after the heart loses its rhythm.[^1] The cells are still alive at that point. What they are losing is the means to stay that way.
 
 ![Four steps: about 20 seconds, consciousness fades; minutes, fuel runs out and calcium floods in; when blood flow returns, a second injury begins; hours to days, it unfolds](/images/sample-brain.png)
-*Sources: [Sekhon and colleagues, 2017](https://pmc.ncbi.nlm.nih.gov/articles/5390465), [van Putten and colleagues, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8198632)*
+*Sources: [Sekhon and colleagues, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5390465), [van Putten and colleagues, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8198632)*
 
 ## The pump that never rests
 
@@ -32,5 +33,5 @@ Getting the heart to beat again does not end the injury. A second wave begins as
 
 That delay is the hopeful part of the story. Damage that takes days to arrive leaves time to look for ways to stop it.
 
-[^1]: Mypinder Sekhon and colleagues, "Clinical pathophysiology of hypoxic ischemic brain injury after cardiac arrest", *Critical Care*, 2017. [Link](https://pmc.ncbi.nlm.nih.gov/articles/5390465)
+[^1]: Mypinder Sekhon and colleagues, "Clinical pathophysiology of hypoxic ischemic brain injury after cardiac arrest", *Critical Care*, 2017. [Link](https://pmc.ncbi.nlm.nih.gov/articles/PMC5390465)
 [^2]: Michel van Putten and colleagues, "Dysregulation of Astrocyte Ion Homeostasis and Its Relevance for Stroke-Induced Brain Damage", *International Journal of Molecular Sciences*, 2021. [Link](https://pmc.ncbi.nlm.nih.gov/articles/PMC8198632)

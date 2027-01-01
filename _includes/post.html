@@ -11,12 +11,24 @@
 {%- if p.url == post.url -%}{%- assign passed = true -%}{%- endif -%}
 {%- endfor -%}
 {%- unless next -%}{%- assign next = older -%}{%- endunless -%}
+{%- comment -%} The summary box: one line is a paragraph, more lines are a list. {%- endcomment -%}
+{%- assign lines = post.summary | strip | newline_to_br | strip_newlines | split: "<br />" -%}
+{%- assign count = 0 -%}
+{%- capture points -%}
+{%- for line in lines -%}
+{%- assign point = line | strip -%}{%- assign mark = point | slice: 0, 2 -%}
+{%- if mark == "- " or mark == "* " or mark == "• " -%}{%- assign point = point | slice: 2, 5000 | strip -%}{%- endif -%}
+{%- if point != "" -%}{%- assign count = count | plus: 1 -%}<li>{{ point | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if count == 1 -%}{%- assign points = points | replace_first: "<li>", "<p>" | replace: "</li>", "</p>" -%}{%- elsif count > 1 -%}{%- assign points = points | prepend: "<ul>" | append: "</ul>" -%}{%- endif -%}
 <article>
 <header class="title">
 {% if post.category %}<span class="category">{{ post.category }}</span>{% endif %}
 {% if include.home %}<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>{% else %}<h1>{{ post.title }}</h1>{% endif %}
 {% if post.subtitle and post.subtitle != "" %}<p class="subtitle">{{ post.subtitle }}</p>{% endif %}
 <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span>{{ text | strip_html | number_of_words | plus: 239 | divided_by: 240 | at_least: 1 }} min read</span><span id="views" hidden></span></p>
+{% if count > 0 %}<section class="summary" aria-label="Summary"><strong>Summary</strong>{{ points }}</section>{% endif %}
 </header>
 <div class="text">
 {{ text }}
@@ -27,4 +39,4 @@
 </article>
 {% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>{% if next.category %}Next in {{ next.category }}{% else %}Next{% endif %}</span><strong>{{ next.title }}</strong></a>{% endif %}
 {% if site.comments_url and site.comments_url != "" %}{% include comments.html post=post %}{% endif %}
-{% if text contains '\(' or text contains '\[' %}{% include math.html %}{% endif %}
+{% assign all = points | append: text %}{% if all contains '\(' or all contains '\[' %}{% include math.html %}{% endif %}
