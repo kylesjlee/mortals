@@ -168,6 +168,7 @@ html:not(.js) .comments { display: none; }
 @media (min-width: 900px) {
   .top { width: auto; max-width: none; margin: 0 28px; padding: 0 0 20px; align-items: center; text-align: center; }
   .top .logo { height: 92px; margin: 0; }
+  .top p { max-width: 620px; text-wrap: balance; }
   .menu { position: sticky; top: 52px; z-index: 1; order: 0; height: 0; }
   /* The list fills its column up to the line, with the same space on both sides */
   body { --post: max(250px, calc((100vw - 680px) / 2)); --line: min(306px, calc(var(--post) - 14px)); }
