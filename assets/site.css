@@ -99,7 +99,7 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .title .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--soft); font: 14px/1.3 var(--sans); }
 
 /* Summary box, between the date and the text. It reaches out by its padding, so its words start where the text starts. */
-.summary { margin: 14px -20px 0; padding: 20px 20px 24px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.5; overflow-wrap: break-word; }
+.summary { margin: 14px -20px 0; padding: 20px 20px 24px; border-top: 1px solid var(--sun); background: var(--box); font-size: 18px; line-height: 1.45; overflow-wrap: break-word; }
 .summary > * { margin: 10px 0 0; }
 .summary > strong { display: block; margin: 0; }
 .summary strong { color: var(--head); }
@@ -110,22 +110,24 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .summary mark { padding: 2px 0; box-shadow: -3px 0 var(--mark), 3px 0 var(--mark); background: var(--mark); color: var(--head); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .summary mark * { color: inherit; }
 
-.text { font-size: 18px; line-height: 1.7; overflow-wrap: break-word; }
-.text > * { margin: 24px 0 0; }
+.text { font-size: 18px; line-height: 1.55; overflow-wrap: break-word; }
+.text > * { margin: 18px 0 0; }
+/* Pictures, tables and quotes get a little more air than paragraphs */
+.text > :where(p:has(> img), table, pre, blockquote), .text > :where(p:has(> img), table, pre, blockquote) + * { margin-top: 28px; }
 .text > :first-child { margin-top: 0; }
 .text a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .text h1, .text h2, .text h3, .text h4 { color: var(--head); line-height: 1.25; font-weight: 700; text-wrap: balance; }
-.text h1, .text h2 { margin-top: 48px; font-size: 25px; }
-.text h3, .text h4 { margin-top: 38px; font-size: 21px; }
-.text :is(h1, h2, h3, h4) + * { margin-top: 16px; }
+.text h1, .text h2 { margin-top: 40px; font-size: 25px; }
+.text h3, .text h4 { margin-top: 32px; font-size: 21px; }
+.text :is(h1, h2, h3, h4) + * { margin-top: 12px; }
 .text strong { color: var(--head); }
 .text ul, .text ol { padding-left: 1.3em; }
-.text li + li { margin-top: 8px; }
-.text li > :is(ul, ol) { margin-top: 8px; }
+.text li + li { margin-top: 6px; }
+.text li > :is(ul, ol) { margin-top: 6px; }
 .text blockquote { margin-left: 0; margin-right: 0; padding-left: 22px; border-left: 3px solid var(--head); }
 .text blockquote > * { margin: 16px 0 0; }
 .text blockquote > :first-child { margin-top: 0; }
-.text hr { width: 80px; margin: 48px auto; border: 0; border-top: 1px solid var(--soft); }
+.text hr { width: 80px; margin: 40px auto; border: 0; border-top: 1px solid var(--soft); }
 .text hr + * { margin-top: 0; }
 .text img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 /* An italic line right under a picture becomes its caption */
@@ -175,7 +177,7 @@ html:not(.js) .comments { display: none; }
 .comments button:disabled { opacity: .5; cursor: default; }
 .comments .note { margin: 0; }
 .comments .trap { position: absolute; left: -9999px; width: 1px; }
-.statement { margin: 24px 0 0; font-size: 18px; line-height: 1.7; }
+.statement { margin: 18px 0 0; font-size: 18px; line-height: 1.55; }
 .text:not(:has(*)) + .statement { margin-top: 0; }
 
 .foot { order: 4; width: 100%; max-width: 700px; margin: auto auto 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 28px; font: 14px var(--sans); color: var(--soft); }
@@ -216,10 +218,10 @@ html:not(.js) .comments { display: none; }
   .bar { padding: 0 20px; }
   .title h1, .title h2 { font-size: 32px; line-height: 1.15; }
   .title .subtitle { font-size: 19px; line-height: 1.4; }
-  .text, .statement { font-size: 17px; line-height: 1.65; }
+  .text, .statement { font-size: 17px; line-height: 1.5; }
   .summary { padding: 18px 20px 22px; font-size: 17px; }
-  .text h1, .text h2 { margin-top: 44px; font-size: 24px; }
-  .text h3, .text h4 { margin-top: 36px; font-size: 20px; }
+  .text h1, .text h2 { margin-top: 38px; font-size: 24px; }
+  .text h3, .text h4 { margin-top: 30px; font-size: 20px; }
   .text pre { font-size: 16px; margin-left: -20px; margin-right: -20px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar, .menu, .bar .small, main::before { transition: none; } }
