@@ -16,10 +16,12 @@
 <p id="tag" hidden>Tag <strong></strong><button type="button">Clear</button></p>
 <p id="none" role="status" hidden>No posts found</p>
 </div>
-{% endif %}{% for name in names %}<section>
+{% endif %}<div class="lists">
+{% for name in names %}<section>
 {% assign posts = site.posts | where: "category", name %}{% assign open = false %}{% if name == here %}{% assign open = true %}{% endif %}{% include list.html name=name posts=posts current=current open=open %}
 </section>
 {% endfor %}{% if loose.size > 0 %}<section>
 {% assign open = true %}{% if names contains here %}{% assign open = false %}{% endif %}{% include list.html name="Other" posts=loose current=current open=open %}
 </section>
-{% endif %}</div></nav>
+{% endif %}</div>
+</div></nav>

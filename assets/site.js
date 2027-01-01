@@ -33,6 +33,13 @@
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
   }
+  // Folding a long list from its middle leads back to its name
+  menu.querySelectorAll('details').forEach(function (list) {
+    list.addEventListener('toggle', function () {
+      var top = list.parentNode.offsetTop, lists = menu.querySelector('.lists');
+      if (!list.open && lists.scrollTop > top) lists.scrollTop = top;
+    });
+  });
   menuButton.addEventListener('click', function () {
     if (getComputedStyle(menu).position === 'static') { menu.scrollIntoView(); return; }
     setMenu(!root.classList.contains('menu-open'));

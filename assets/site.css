@@ -61,7 +61,8 @@ html:not(.js) .bar { visibility: hidden; }
 
 /* Menu: every post, by category. On a phone it comes after the post. */
 .menu { order: 3; scroll-margin-top: 60px; }
-.menu > div { max-width: 700px; margin: 0 auto; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+.menu > div { max-width: 700px; margin: 0 auto; padding: 0 20px 24px; }
+.menu > div, .lists { display: flex; flex-direction: column; gap: 12px; }
 .menu section { border-top: 1px solid var(--rule); }
 .menu summary { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 12px 0; list-style: none; cursor: pointer; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -179,12 +180,14 @@ html:not(.js) .comments { display: none; }
   .top .logo { height: 92px; margin: 0; }
   .top p { max-width: 620px; text-wrap: balance; }
   .menu { position: sticky; top: 52px; z-index: 1; order: 0; height: 0; }
-  /* The list fills its column up to the line, with the same space on both sides */
-  body { --post: max(250px, calc((100vw - 680px) / 2)); --line: min(306px, calc(var(--post) - 14px)); }
-  .menu > div { width: var(--line); max-height: calc(100vh - var(--above, 52px)); margin: 0; padding: 30px clamp(16px, 2vw, 28px) 20px 28px; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  /* The list fills its column up to the line, with the same space on both sides. The search field stays, the list scrolls. */
+  body { --gap: clamp(16px, 2vw, 28px); --post: max(250px, calc((100vw - 680px) / 2)); --line: min(306px, calc(var(--post) - 14px)); }
+  .menu > div { width: var(--line); max-height: calc(100vh - var(--above, 52px)); margin: 0; padding: 30px var(--gap) 0 28px; gap: 8px; }
+  .find { flex: none; }
+  .lists { position: relative; min-height: 0; margin-right: calc(-1 * var(--gap)); padding: 0 var(--gap) 20px 0; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .menu section { border-top: 0; }
   /* While a long list scrolls, its category stays in reach to fold it */
-  .menu summary { position: sticky; top: -30px; min-height: 0; padding: 9px 0 7px; background: var(--bg); }
+  .menu summary { position: sticky; top: 0; min-height: 0; padding: 9px 0 7px; background: var(--bg); }
   .find input { height: 34px; padding: 0 9px; font-size: 13px; }
   .menu h2 { font-size: 13px; }
   .menu a { padding: 5px 0; font-size: 14px; }
