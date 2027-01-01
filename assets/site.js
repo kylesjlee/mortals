@@ -23,13 +23,35 @@
   systemDark.addEventListener('change', showMode);
   showMode();
 
+  // Visitors. Each browser counts once. The sheet behind the comments keeps the number under the name /visitors/.
+  // It is asked for on the first visit, and after that only when the menu opens.
+  var visitors = document.getElementById('visitors'), asked = false, count = 0;
+  try { count = Number(localStorage.getItem('visitors')) || 0; } catch (e) {}
+  function showVisitors() {
+    if (!count) return;
+    visitors.querySelector('span').textContent = count.toLocaleString('en-US') + (count === 1 ? ' visitor' : ' visitors');
+    visitors.classList.add('known');
+  }
+  function askVisitors() {
+    if (!visitors || asked) return;
+    asked = true;
+    fetch(visitors.dataset.url + '?post=' + encodeURIComponent('/visitors/') + (count ? '' : '&view=1')).then(function (response) { return response.json(); }).then(function (data) {
+      if (!(data.views > 0)) return;
+      count = data.views;
+      save('visitors', count);
+      showVisitors();
+    }).catch(function () { asked = false; });
+  }
+  if (visitors) showVisitors();
+  if (!count) askVisitors();
+
   // Menu. Closed on every visit, so the post comes first. On a computer the list opens beside the post
   // and closes once reading starts. On a narrow screen it opens over the page and stays until it is closed.
   var opened = 0, wide = matchMedia('(min-width: 900px)');
   // A long list scrolls by itself, so its end must stay on the screen, below the logo too
   function fitMenu() { menu.style.setProperty('--above', Math.max(52, Math.round(menu.getBoundingClientRect().top)) + 'px'); }
   function setMenu(open) {
-    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); }
+    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); askVisitors(); }
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.textContent = open && !wide.matches ? 'Close' : 'Menu';
