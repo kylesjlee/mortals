@@ -36,7 +36,7 @@ For the summary box, replace summary: "" at the top with this. Each line is a pa
 
 summary: |-
   **A bold opening.** Then the main point.
-  ==One sentence marked in yellow.==
+  ==One highlighted sentence.==
 
 If the post has a Colab experiment, paste its link after "colab:" at the top.
 -->
