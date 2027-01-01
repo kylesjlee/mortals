@@ -36,29 +36,42 @@
     setMenu(!root.classList.contains('menu-open'));
   });
 
-  // Tags. The search field above the list keeps only the posts that have the tag.
-  var find = document.getElementById('find');
-  function search() {
-    var wanted = find.value.trim().replace(/^#/, '').toLowerCase(), found = 0;
+  // Finding posts. The field looks through titles and texts. A tag under a post shows the posts that share it.
+  var find = document.getElementById('find'), tagLine = document.getElementById('tag');
+  var texts = null, tag = '';
+  function plain(text) { return text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
+  function filter() {
+    var words = plain(find.value).split(/\s+/).filter(Boolean), found = 0;
     menu.querySelectorAll('section').forEach(function (section) {
       var left = 0;
       section.querySelectorAll('li').forEach(function (item) {
-        item.hidden = !item.dataset.tags.toLowerCase().split('|').some(function (tag) { return tag.indexOf(wanted) >= 0; });
+        var link = item.querySelector('a');
+        var text = plain(texts && texts[link.getAttribute('href')] || link.textContent);
+        item.hidden = tag ? item.dataset.tags.split('|').indexOf(tag) < 0 : !words.every(function (word) { return text.indexOf(word) >= 0; });
         if (!item.hidden) left++;
       });
-      section.hidden = !!wanted && !left;
+      section.hidden = (!!tag || words.length > 0) && !left;
       found += left;
     });
-    document.getElementById('none').hidden = !wanted || found > 0;
+    tagLine.hidden = !tag;
+    tagLine.querySelector('strong').textContent = tag;
+    document.getElementById('none').hidden = found > 0;
   }
-  if (find) find.addEventListener('input', search);
-  document.querySelectorAll('[data-tag]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      find.value = button.dataset.tag;
-      search();
-      if (getComputedStyle(menu).position === 'static') menu.scrollIntoView(); else setMenu(true);
+  function showTag(name) { tag = name; find.value = ''; filter(); }
+  if (find) {
+    // The texts are fetched once, when the reader first goes to the field. Until then titles are searched.
+    find.addEventListener('focus', function () {
+      fetch(find.dataset.posts).then(function (response) { return response.json(); }).then(function (all) { texts = all; filter(); }).catch(function () {});
+    }, { once: true });
+    find.addEventListener('input', function () { tag = ''; filter(); });
+    tagLine.querySelector('button').addEventListener('click', function () { showTag(''); });
+    document.querySelectorAll('[data-tag]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        showTag(button.dataset.tag);
+        if (getComputedStyle(menu).position === 'static') menu.scrollIntoView(); else setMenu(true);
+      });
     });
-  });
+  }
 
   // Reading. Scrolling down hides everything but the post, and the sun sets.
   var last = window.scrollY;

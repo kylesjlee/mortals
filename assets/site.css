@@ -73,6 +73,9 @@ html:not(.js) .bar { visibility: hidden; }
 .find input::placeholder { color: var(--soft); opacity: 1; }
 .find input:focus { border-color: var(--soft); outline: 0; }
 .find p { padding-top: 12px; }
+.find strong { margin: 0 12px 0 4px; color: var(--head); }
+.find button { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.find button:hover { color: var(--head); }
 html:not(.js) .find { display: none; }
 .menu [hidden] { display: none; }
 .menu p { margin: 0; padding: 5px 0; color: var(--soft); font: 14px/1.35 var(--sans); }

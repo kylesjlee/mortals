@@ -49,7 +49,7 @@ content:
         label: Tags
         type: string
         list: true
-        description: Optional. One tag in each box, such as Survival analysis. Readers can search posts by tag.
+        description: Optional. One tag in each box, such as Survival analysis. Under a post, a tag shows the other posts that share it.
       - name: files
         label: Data files
         type: file

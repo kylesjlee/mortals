@@ -8,10 +8,10 @@
 {%- assign loose = "" | split: "" -%}
 {%- for p in site.posts -%}{%- unless names contains p.category -%}{%- assign loose = loose | push: p -%}{%- endunless -%}{%- endfor -%}
 <nav class="menu" id="menu" aria-label="All posts by category"><div>
-{% if site.tags.size > 0 %}<div class="find">
-<input type="search" id="find" list="all-tags" placeholder="Search tags" aria-label="Search tags" autocomplete="off" autocapitalize="off" spellcheck="false">
-<datalist id="all-tags">{% for tag in site.tags %}<option value="{{ tag[0] | escape }}"></option>{% endfor %}</datalist>
-<p id="none" role="status" hidden>No posts with this tag</p>
+{% if site.posts.size > 0 %}<div class="find">
+<input type="search" id="find" data-posts="{{ '/search.json' | relative_url }}?v={{ site.time | date: '%s' }}" placeholder="Search posts" aria-label="Search posts" autocomplete="off" autocapitalize="off" spellcheck="false">
+<p id="tag" hidden>Tag <strong></strong><button type="button">Clear</button></p>
+<p id="none" role="status" hidden>No posts found</p>
 </div>
 {% endif %}{% for name in names %}<section>
 <h2>{{ name }}</h2>
