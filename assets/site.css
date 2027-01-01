@@ -69,6 +69,12 @@ html:not(.js) .bar { visibility: hidden; }
 .menu a:hover { color: var(--head); }
 .menu a[aria-current] { color: var(--head); }
 .menu time { display: block; margin-top: 2px; color: var(--soft); font: 13px/1.35 var(--sans); }
+.find input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 0; background: var(--bg); color: var(--ink); font: 16px var(--sans); -webkit-appearance: none; appearance: none; }
+.find input::placeholder { color: var(--soft); opacity: 1; }
+.find input:focus { border-color: var(--soft); outline: 0; }
+.find p { padding-top: 12px; }
+html:not(.js) .find { display: none; }
+.menu [hidden] { display: none; }
 .menu p { margin: 0; padding: 5px 0; color: var(--soft); font: 14px/1.35 var(--sans); }
 
 /* The post */
@@ -80,7 +86,7 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 .title.plain h1 { font-weight: 400; }
 .title .subtitle { margin: 0; color: var(--soft); font-size: 25px; line-height: 1.35; text-wrap: balance; }
 .title .category { color: var(--head); font: 700 14px/1.3 var(--sans); }
-.title time { color: var(--soft); font: 14px/1.3 var(--sans); }
+.title .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--soft); font: 14px/1.3 var(--sans); }
 
 .text { font-size: 22px; line-height: 1.7; overflow-wrap: break-word; }
 .text > * { margin: 28px 0 0; }
@@ -119,6 +125,11 @@ main { width: 100%; max-width: 700px; margin: 0 auto; padding: 34px 20px 72px; }
 
 .colab { margin: 44px 0 0; font: 600 16px/1.5 var(--sans); }
 .colab a { text-underline-offset: 4px; }
+.tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin: 44px 0 0; color: var(--soft); font: 14px/1.5 var(--sans); }
+.tags button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tags button:hover { color: var(--head); }
+html:not(.js) .tags button { text-decoration: none; }
+.colab + .tags { margin-top: 20px; }
 .next { display: flex; flex-direction: column; gap: 6px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); text-decoration: none; }
 .next span { color: var(--soft); font: 14px/1.4 var(--sans); }
 .next strong { color: var(--head); font-size: 26px; line-height: 1.25; }
@@ -159,6 +170,7 @@ html:not(.js) .comments { display: none; }
   .menu { position: sticky; top: 52px; z-index: 1; order: 0; height: 0; }
   .menu > div { width: 212px; max-height: calc(100vh - 60px); margin: 0; padding: 30px 12px 20px 28px; gap: 26px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .menu section { border-top: 0; padding-top: 0; }
+  .find input { height: 34px; padding: 0 9px; font-size: 13px; }
   .menu h2 { font-size: 13px; }
   .menu a { padding: 5px 0; font-size: 14px; }
   .menu time { font-size: 12px; }

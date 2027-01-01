@@ -1,5 +1,5 @@
 /**
- * Comments for the blog, kept in the Google Sheet this script belongs to.
+ * Comments and view counts for the blog, kept in the Google Sheet this script belongs to.
  * A comment is on the blog while its box in the "Show" column is ticked.
  * Untick the box to hide it, or delete the row to remove it.
  * @OnlyCurrentDoc
@@ -10,20 +10,40 @@ const SHOW_AT_ONCE = true;
 // true: an email to you when a comment arrives.
 const EMAIL_ME = true;
 
-const LONGEST = { post: 200, name: 60, text: 3000 };
+const LONGEST = { name: 60, text: 3000 };
 const PER_HOUR = 30;
 const EMAILS_PER_HOUR = 5;
+const MOST_POSTS = 2000;
+const COMMENTS = ['Show', 'Time', 'Post', 'Name', 'Comment'];
+const VIEWS = ['Post', 'Views'];
 
-// The blog asks for the comments of one post
+// The blog asks for the comments and the views of one post
 function doGet(e) {
   const post = String((e && e.parameter.post) || '');
-  const sheet = commentSheet();
-  const rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).getValues() : [];
   return answer({
-    comments: rows
+    views: isPost(post) ? views(post, e.parameter.view === '1') : 0,
+    comments: rowsOf(tab('Comments', COMMENTS))
       .filter(row => row[0] === true && plain(row[2]) === post)
       .map(row => ({ time: new Date(row[1]).getTime(), name: plain(row[3]), text: plain(row[4]) }))
   });
+}
+
+// How often a post was opened. add: this is a new visit.
+function views(post, add) {
+  const lock = LockService.getScriptLock();
+  // When many people arrive at once, a visit may go uncounted, but the page never waits long
+  const mine = add && lock.tryLock(5000);
+  try {
+    const sheet = tab('Views', VIEWS), rows = rowsOf(sheet);
+    const at = rows.findIndex(row => plain(row[0]) === post);
+    const count = (at < 0 ? 0 : Number(rows[at][1]) || 0) + (mine ? 1 : 0);
+    if (mine && at >= 0) sheet.getRange(at + 2, 2).setValue(count);
+    else if (mine && rows.length < MOST_POSTS) sheet.appendRow([safe(post), count]);
+    if (mine) SpreadsheetApp.flush();
+    return count;
+  } finally {
+    if (mine) lock.releaseLock();
+  }
 }
 
 // A reader sends a comment
@@ -35,8 +55,8 @@ function doPost(e) {
 
   // Only a robot fills in the hidden field
   if (field('website')) return answer({ ok: true, shown: false });
-  if (!text || !/^\/\S+\/$/.test(post)) return answer({ error: 'empty' });
-  if (post.length > LONGEST.post || name.length > LONGEST.name || text.length > LONGEST.text) return answer({ error: 'long' });
+  if (!text || !isPost(post)) return answer({ error: 'empty' });
+  if (name.length > LONGEST.name || text.length > LONGEST.text) return answer({ error: 'long' });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -47,7 +67,7 @@ function doPost(e) {
     if (count > PER_HOUR) return answer({ error: 'busy' });
     cache.put(hour, String(count), 3600);
 
-    const sheet = commentSheet();
+    const sheet = tab('Comments', COMMENTS);
     sheet.appendRow([SHOW_AT_ONCE, new Date(), safe(post), safe(name), safe(text)]);
     sheet.getRange(sheet.getLastRow(), 1).insertCheckboxes().setValue(SHOW_AT_ONCE);
     SpreadsheetApp.flush();
@@ -65,16 +85,23 @@ function doPost(e) {
   return answer({ ok: true, shown: SHOW_AT_ONCE });
 }
 
-function commentSheet() {
+// The tab with this name, made on first use
+function tab(name, columns) {
   const file = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = file.getSheetByName('Comments');
+  let sheet = file.getSheetByName(name);
   if (!sheet) {
-    sheet = file.insertSheet('Comments', 0);
-    sheet.appendRow(['Show', 'Time', 'Post', 'Name', 'Comment']);
+    sheet = file.insertSheet(name, name === 'Comments' ? 0 : 1);
+    sheet.appendRow(columns);
     sheet.setFrozenRows(1);
   }
   return sheet;
 }
+function rowsOf(sheet) {
+  const last = sheet.getLastRow();
+  return last > 1 ? sheet.getRange(2, 1, last - 1, sheet.getLastColumn()).getValues() : [];
+}
+// A post's address on the blog, such as /my-first-post/
+function isPost(text) { return text.length <= 200 && /^\/\S+\/$/.test(text); }
 
 // An invisible first character keeps the sheet from running "=..." as a formula or reading "1/2" as a date
 function safe(text) { return '\u200B' + text; }

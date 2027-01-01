@@ -25,7 +25,9 @@
 
   // Menu. Closed on every visit, so the post comes first, and closed again once reading starts.
   // On a narrow screen the list sits below the post, so the button goes there.
+  var opened = 0;
   function setMenu(open) {
+    if (open) opened = Date.now();
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
   }
@@ -34,12 +36,37 @@
     setMenu(!root.classList.contains('menu-open'));
   });
 
+  // Tags. The search field above the list keeps only the posts that have the tag.
+  var find = document.getElementById('find');
+  function search() {
+    var wanted = find.value.trim().replace(/^#/, '').toLowerCase(), found = 0;
+    menu.querySelectorAll('section').forEach(function (section) {
+      var left = 0;
+      section.querySelectorAll('li').forEach(function (item) {
+        item.hidden = !item.dataset.tags.toLowerCase().split('|').some(function (tag) { return tag.indexOf(wanted) >= 0; });
+        if (!item.hidden) left++;
+      });
+      section.hidden = !!wanted && !left;
+      found += left;
+    });
+    document.getElementById('none').hidden = !wanted || found > 0;
+  }
+  if (find) find.addEventListener('input', search);
+  document.querySelectorAll('[data-tag]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      find.value = button.dataset.tag;
+      search();
+      if (getComputedStyle(menu).position === 'static') menu.scrollIntoView(); else setMenu(true);
+    });
+  });
+
   // Reading. Scrolling down hides everything but the post, and the sun sets.
   var last = window.scrollY;
   function onScroll() {
     var y = Math.max(0, window.scrollY), step = y - last, end = masthead.offsetHeight;
     if (y < 8 || y + window.innerHeight >= root.scrollHeight - 24) root.classList.remove('reading');
-    else if (step > 1) { root.classList.add('reading'); setMenu(false); }
+    // Opening the list can shift the text a little. That is not the reader scrolling.
+    else if (step > 1 && Date.now() - opened > 400) { root.classList.add('reading'); setMenu(false); }
     else if (step < -6) root.classList.remove('reading');
     last = y;
     root.classList.toggle('past-logo', y >= end);

@@ -1,4 +1,4 @@
-// Reads and sends comments. They live in Kyle's Google Sheet; see comments.gs.
+// Reads and sends comments and counts views. Both live in Kyle's Google Sheet; see comments.gs.
 (function () {
   var box = document.querySelector('.comments');
   var list = box.querySelector('ol'), form = box.querySelector('form');
@@ -24,16 +24,14 @@
     return response.json();
   }
 
-  function load() {
-    fetch(url + '?post=' + encodeURIComponent(post)).then(read).then(function (data) {
-      data.comments.forEach(show);
-    }).catch(function () { say(state, 'The comments could not be loaded.'); });
-  }
-  // Only once the reader gets near them
-  var near = new IntersectionObserver(function (seen) {
-    if (seen.some(function (s) { return s.isIntersecting; })) { near.disconnect(); load(); }
-  }, { rootMargin: '800px' });
-  near.observe(box);
+  // A reader counts once per visit, so reloading the page adds nothing
+  var visit = 'seen ' + post, first = true;
+  try { first = !sessionStorage.getItem(visit); } catch (e) {}
+  fetch(url + '?post=' + encodeURIComponent(post) + (first ? '&view=1' : '')).then(read).then(function (data) {
+    data.comments.forEach(show);
+    if (data.views) say(document.getElementById('views'), data.views.toLocaleString('en-US') + (data.views === 1 ? ' view' : ' views'));
+    try { sessionStorage.setItem(visit, '1'); } catch (e) {}
+  }).catch(function () { say(state, 'The comments could not be loaded.'); });
 
   var problems = { long: 'This comment is too long.', busy: 'Too many comments right now. Please try again in an hour.', empty: 'Please write a comment first.' };
   form.addEventListener('submit', function (e) {

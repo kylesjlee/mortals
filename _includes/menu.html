@@ -8,7 +8,12 @@
 {%- assign loose = "" | split: "" -%}
 {%- for p in site.posts -%}{%- unless names contains p.category -%}{%- assign loose = loose | push: p -%}{%- endunless -%}{%- endfor -%}
 <nav class="menu" id="menu" aria-label="All posts by category"><div>
-{% for name in names %}<section>
+{% if site.tags.size > 0 %}<div class="find">
+<input type="search" id="find" list="all-tags" placeholder="Search tags" aria-label="Search tags" autocomplete="off" autocapitalize="off" spellcheck="false">
+<datalist id="all-tags">{% for tag in site.tags %}<option value="{{ tag[0] | escape }}"></option>{% endfor %}</datalist>
+<p id="none" role="status" hidden>No posts with this tag</p>
+</div>
+{% endif %}{% for name in names %}<section>
 <h2>{{ name }}</h2>
 {% assign posts = site.posts | where: "category", name %}{% if posts.size > 0 %}{% include list.html posts=posts current=current %}{% else %}<p>No posts yet</p>{% endif %}
 </section>

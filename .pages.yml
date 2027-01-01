@@ -38,6 +38,11 @@ content:
         required: true
         options:
           values: [The Big Picture, Drug Discovery, Biochemistry]
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Optional. One tag in each box, such as Survival analysis. Readers can search posts by tag.
       - name: colab
         label: Colab link
         type: string

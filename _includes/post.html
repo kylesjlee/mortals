@@ -16,12 +16,13 @@
 {% if post.category %}<span class="category">{{ post.category }}</span>{% endif %}
 {% if include.home %}<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>{% else %}<h1>{{ post.title }}</h1>{% endif %}
 {% if post.subtitle and post.subtitle != "" %}<p class="subtitle">{{ post.subtitle }}</p>{% endif %}
-<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+<p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span>{{ text | strip_html | number_of_words | plus: 239 | divided_by: 240 | at_least: 1 }} min read</span><span id="views" hidden></span></p>
 </header>
 <div class="text">
 {{ text }}
 </div>
 {% if post.colab and post.colab != "" %}<p class="colab"><a href="{{ post.colab }}">Open the experiment in Colab</a></p>{% endif %}
+{% assign tags = post.tags | join: "|" | split: "|" %}{% if tags.size > 0 %}<p class="tags"><span>Tags</span>{% for tag in tags %}<button type="button" data-tag="{{ tag | escape }}">{{ tag }}</button>{% endfor %}</p>{% endif %}
 </article>
 {% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>{% if next.category %}Next in {{ next.category }}{% else %}Next{% endif %}</span><strong>{{ next.title }}</strong></a>{% endif %}
 {% if site.comments_url and site.comments_url != "" %}{% include comments.html post=post %}{% endif %}
