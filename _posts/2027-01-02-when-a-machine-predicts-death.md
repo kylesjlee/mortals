@@ -91,7 +91,7 @@ Put yourself in the place of a nurse on that ward. The first alarm of the night 
 
 Even a good program can go bad by standing still.
 
-In the spring of 2020 the same sepsis alarm was running in many American hospitals when the first wave of COVID-19 arrived. Patients came in with fever, fast breathing and low oxygen. To the program, they looked like sepsis. A group led by researchers at the University of Michigan looked at 24 hospitals. The number of patients had fallen, because planned operations had been put off. Yet the alarms went up by 43 percent, just when the nurses had the least time to answer them.[^11]
+In the spring of 2020 the same sepsis alarm was running in many American hospitals when the first wave of COVID-19 arrived. Patients came in with fever, fast breathing and low oxygen. To the program, they looked like sepsis. A group led by researchers at the University of Michigan looked at 24 hospitals. The number of patients had fallen by about a third, because planned operations had been put off. Yet the alarms went up by 43 percent, just when the nurses had the least time to answer them.[^11]
 
 The program had not changed at all. That was the trouble. It had learned what sick people looked like in an earlier world.
 
