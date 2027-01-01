@@ -14,7 +14,7 @@ baseurl: /mortals
 github_url: https://github.com/kylesjlee
 
 # The web app address of comments.gs. Empty means no comments on the blog.
-comments_url: https://script.google.com/macros/s/AKfycbz81Rm0SuY-8rUX1WbscaaXanevlNsYbmKoc31aHv9QfT6es5dlABuwjEsKwMgUDeZ9/exec
+comments_url: https://script.google.com/macros/s/AKfycbwC6QGXYkbAbM1u8aBSxtTk38Eol04Di-6HdoY0CbMrBHuTqQHLglvoB-7VXax5whJEMQ/exec
 
 # The day the visitor count in the menu began. Remove the line to hide the count.
 visitors_since: 2027-01-02
