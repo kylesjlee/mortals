@@ -50,7 +50,7 @@ a:hover { color: var(--soft); }
 .unwritten:target ~ main :is(.minutes, #views, .summary, .text, .moved, .colab, .tags, .next, .comments, .statement, .contact),
 .unwritten:target ~ main .about, .blank :is(.minutes, .moved, .colab, .tags), .blank ~ :is(.next, .comments) { display: none; }
 .bar button:hover, .bar div a:hover, .bar div a[aria-current], .menu-open #menu-button { color: var(--head); }
-.bar .logo { height: 30px; }
+.bar .logo { height: 30px; margin-bottom: 8px; }
 .bar .small { position: absolute; left: 50%; transform: translateX(-50%); color: var(--head); opacity: 0; visibility: hidden; }
 .past-logo .bar .small { opacity: 1; visibility: visible; }
 @media (max-width: 349px) { .bar .small { display: none; } }
