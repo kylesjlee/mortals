@@ -64,14 +64,19 @@
   // and closes once reading starts. On a narrow screen it opens over the page and stays until it is closed.
   var opened = 0, wide = matchMedia('(min-width: 900px)');
   // A long list scrolls by itself, so its end must stay on the screen, below the logo too
-  // At the top of the page the visitors stand beside the logo, above the line. Further down the bar is there.
-  function fitMenu() {
-    var top = Math.round(menu.getBoundingClientRect().top);
-    menu.style.setProperty('--above', Math.max(52, top) + 'px');
-    menu.classList.toggle('high', top >= 90);
+  function fitMenu() { menu.style.setProperty('--above', Math.max(52, Math.round(menu.getBoundingClientRect().top)) + 'px'); }
+  // The visitors leave while the reader searches or goes down, the list as well as the page
+  var lists = menu.querySelector('.lists');
+  function hush() {
+    var quiet = menu.classList.contains('quiet'), down = lists.scrollTop > (quiet ? 0 : 8);
+    // On a narrow screen the list takes over their place. A list hardly longer than the screen would then jump back to its top.
+    if (down && !quiet && !wide.matches) down = lists.scrollHeight - lists.clientHeight > 60;
+    var searching = find && (tag || find.value || document.activeElement === find);
+    menu.classList.toggle('quiet', !!(down || searching || (wide.matches && window.scrollY > 8)));
   }
+  lists.addEventListener('scroll', hush, { passive: true });
   function setMenu(open) {
-    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); if (visitors) askVisitors(); }
+    if (open) { opened = Date.now(); root.classList.remove('reading'); fitMenu(); hush(); if (visitors) askVisitors(); }
     root.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.textContent = open && !wide.matches ? 'Close' : 'Menu';
@@ -82,7 +87,7 @@
   // Folding a long list from its middle leads back to its name
   menu.querySelectorAll('details').forEach(function (list) {
     list.addEventListener('toggle', function () {
-      var top = list.parentNode.offsetTop, lists = menu.querySelector('.lists');
+      var top = list.parentNode.offsetTop;
       if (!list.open && lists.scrollTop > top) lists.scrollTop = top;
     });
   });
@@ -94,10 +99,10 @@
   function plain(text) { return text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
   function filter() {
     var words = plain(find.value).split(/\s+/).filter(Boolean), found = 0;
-    var active = !!tag || words.length > 0, lists = menu.querySelectorAll('details');
+    var active = !!tag || words.length > 0, folders = menu.querySelectorAll('details');
     // Results are never folded away. Afterwards every category goes back to how it was.
-    if (active && !folds) folds = Array.from(lists, function (list) { return list.open; });
-    lists.forEach(function (list, i) { if (folds) list.open = active || folds[i]; });
+    if (active && !folds) folds = Array.from(folders, function (list) { return list.open; });
+    folders.forEach(function (list, i) { if (folds) list.open = active || folds[i]; });
     if (!active) folds = null;
     menu.querySelectorAll('section').forEach(function (section) {
       var left = 0;
@@ -114,6 +119,7 @@
     tagLine.hidden = !tag;
     tagLine.querySelector('strong').textContent = tag;
     document.getElementById('none').hidden = found > 0;
+    hush();
   }
   function showTag(name) { tag = name; find.value = ''; filter(); }
   if (find) {
@@ -121,6 +127,9 @@
     find.addEventListener('focus', function () {
       fetch(find.dataset.posts).then(function (response) { return response.json(); }).then(function (all) { texts = all; filter(); }).catch(function () {});
     }, { once: true });
+    find.addEventListener('focus', hush);
+    // Wait, so that a tap on a result still lands where it was aimed
+    find.addEventListener('blur', function () { setTimeout(hush, 250); });
     find.addEventListener('input', function () { tag = ''; filter(); });
     tagLine.querySelector('button').addEventListener('click', function () { showTag(''); });
     document.querySelectorAll('[data-tag]').forEach(function (button) {
@@ -143,6 +152,7 @@
     else if (step < -6) root.classList.remove('reading');
     last = y;
     if (root.classList.contains('menu-open')) fitMenu();
+    hush();
     root.classList.toggle('past-logo', y >= end);
     // The sun is gone by the time the logo has scrolled away
     if (sun) sun.setAttribute('cy', still.matches ? -110 : Math.round(-110 + Math.min(y / end, 1) * 350));
