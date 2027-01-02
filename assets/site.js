@@ -156,7 +156,7 @@
     hush();
     root.classList.toggle('past-logo', y >= end);
     // The sun is gone by the time the logo has scrolled away
-    if (sun) sun.setAttribute('cy', still.matches ? -110 : Math.round(-110 + Math.min(y / end, 1) * 350));
+    if (sun) sun.setAttribute('transform', 'translate(0 ' + (still.matches ? 0 : Math.round(Math.min(y / end, 1) * sun.dataset.down)) + ')');
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', fitMenu);
