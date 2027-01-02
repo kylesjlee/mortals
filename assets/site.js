@@ -68,11 +68,12 @@
   // The visitors leave while the reader searches or goes down, the list as well as the page
   var lists = menu.querySelector('.lists');
   function hush() {
-    var quiet = menu.classList.contains('quiet'), down = lists.scrollTop > (quiet ? 0 : 8);
-    // On a narrow screen the list takes over their place. A list hardly longer than the screen would then jump back to its top.
-    if (down && !quiet && !wide.matches) down = lists.scrollHeight - lists.clientHeight > 60;
+    var quiet = menu.classList.contains('quiet'), down = lists.scrollTop > (quiet ? 0 : 8), low = wide.matches && window.scrollY > 8;
+    // The list takes over their place. A list hardly longer than the screen would then jump back to its top.
+    if (down && !quiet) down = lists.scrollHeight - lists.clientHeight > 64;
     var searching = find && (tag || find.value || document.activeElement === find);
-    menu.classList.toggle('quiet', !!(down || searching || (wide.matches && window.scrollY > 8)));
+    menu.classList.toggle('quiet', !!(down || searching || low));
+    menu.classList.toggle('low', low);
   }
   lists.addEventListener('scroll', hush, { passive: true });
   function setMenu(open) {

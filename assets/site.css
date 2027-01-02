@@ -92,7 +92,7 @@ html:not(.js) .bar { visibility: hidden; }
 /* How many people have come. The space is kept while the number loads, so the field below does not move. */
 .find .visitors { height: 36px; margin: 0 0 10px; padding: 0; color: var(--soft); font: 13px/18px var(--sans); overflow: hidden; visibility: hidden; transition: opacity .25s, visibility .25s, height .25s, margin .25s; }
 .find .visitors.known { visibility: inherit; }
-.menu.quiet .find .visitors { opacity: 0; visibility: hidden; }
+.menu.quiet .find .visitors { height: 0; margin: 0; opacity: 0; visibility: hidden; }
 .visitors span { display: block; white-space: nowrap; }
 .visitors b { font-weight: inherit; }
 .visitors svg { width: 14px; height: 14px; margin: 0 1px; vertical-align: -2.5px; fill: none; stroke: var(--sun); stroke-width: 2; stroke-linecap: round; }
@@ -237,7 +237,6 @@ html:not(.js) .numbers { display: none; }
   .js .menu { position: fixed; top: 52px; right: 0; bottom: 0; left: 0; z-index: 2; background: var(--bg); }
   .js .menu > div { height: 100%; padding: 12px 20px 0; }
   .js .find { flex: none; }
-  .menu.quiet .find .visitors { height: 0; margin: 0; }
   .js .lists { position: relative; flex: 1; min-height: 0; padding-bottom: 40px; overflow-y: auto; overscroll-behavior: contain; }
   .js .menu summary { position: sticky; top: 0; background: var(--bg); }
   .js:not(.menu-open) .menu { opacity: 0; visibility: hidden; }
@@ -255,7 +254,10 @@ html:not(.js) .numbers { display: none; }
   body { --gap: clamp(16px, 2vw, 28px); --post: max(250px, calc((100vw - 680px) / 2)); --line: min(306px, calc(var(--post) - 14px)); }
   .menu > div { width: var(--line); max-height: calc(100vh - var(--above, 52px)); margin: 0; padding: 30px var(--gap) 0 28px; gap: 8px; }
   /* Beside the logo, above the field, which stays level with the top of the post */
-  .find .visitors { margin: -54px 0 18px; font-size: 12px; }
+  .find .visitors { margin: 0 0 18px; font-size: 12px; }
+  .find:has(.visitors:not([hidden])) { margin-top: -54px; transition: margin .25s; }
+  /* Without them the field takes their place. Further down the page the bar is there, so it stays below that. */
+  .menu.low .find:has(.visitors:not([hidden])) { margin-top: -16px; }
   .find { flex: none; }
   .lists { position: relative; min-height: 0; margin-right: calc(-1 * var(--gap)); padding: 0 var(--gap) 20px 0; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .menu section { border-top: 0; }
@@ -282,5 +284,5 @@ html:not(.js) .numbers { display: none; }
   .text h3, .text h4 { margin-top: 30px; font-size: 20px; }
   .text pre { font-size: 16px; margin-left: -20px; margin-right: -20px; }
 }
-@media (prefers-reduced-motion: reduce) { .bar, .menu, .bar .small, .find .visitors, main::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar, .menu, .bar .small, .find, .find .visitors, main::before { transition: none !important; } }
 @media print { .bar, .menu, .foot, .next, .moved, .colab, .comments form { display: none; } }
